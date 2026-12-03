@@ -1,0 +1,230 @@
+[
+    {
+        "id": "amazon_pay_icici",
+        "name": "Amazon Pay ICICI Bank Credit Card",
+        "issuer": "ICICI Bank",
+        "network": "Visa",
+        "rupay_upi": false,
+        "joining_fee_inr": 0,
+        "annual_fee_inr": 0,
+        "fee_waiver_spend_inr": 0,
+        "primary_categories": [
+            "amazon",
+            "online_shopping",
+            "flights_hotels_amazon",
+            "lifetime_free"
+        ],
+        "cashback_summary": "5% unlimited cashback on Amazon.in and Amazon Pay flights/hotels for Prime members (3% for non-Prime); 2% on Amazon Pay partner merchants; 1% on other spends.",
+        "monthly_cashback_cap_inr": null,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "fuel",
+            "emi",
+            "wallet_loads"
+        ],
+        "apply_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card"
+    },
+    {
+        "id": "sbi_cashback",
+        "name": "Cashback SBI Card",
+        "issuer": "SBI Card",
+        "network": "Visa/Mastercard",
+        "rupay_upi": false,
+        "joining_fee_inr": 999,
+        "annual_fee_inr": 999,
+        "fee_waiver_spend_inr": 200000,
+        "primary_categories": [
+            "online_shopping",
+            "flipkart",
+            "amazon",
+            "myntra",
+            "general_online"
+        ],
+        "cashback_summary": "5% cashback on online spends across merchants without merchant restriction; 1% cashback on offline spends; auto-credited to statement.",
+        "monthly_cashback_cap_inr": 5000,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "utilities",
+            "insurance",
+            "fuel",
+            "rent",
+            "wallets",
+            "education",
+            "jewellery",
+            "railways"
+        ],
+        "apply_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html"
+    },
+    {
+        "id": "flipkart_axis",
+        "name": "Flipkart Axis Bank Credit Card",
+        "issuer": "Axis Bank",
+        "network": "Visa/Mastercard",
+        "rupay_upi": false,
+        "joining_fee_inr": 500,
+        "annual_fee_inr": 500,
+        "fee_waiver_spend_inr": 350000,
+        "primary_categories": [
+            "flipkart",
+            "myntra",
+            "online_shopping"
+        ],
+        "cashback_summary": "5% unlimited cashback on Flipkart and Myntra; 4% on preferred partners; 1% on other eligible spends.",
+        "monthly_cashback_cap_inr": null,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "fuel",
+            "rent",
+            "utilities",
+            "education",
+            "insurance",
+            "wallets"
+        ],
+        "apply_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-credit-card"
+    },
+    {
+        "id": "hdfc_millennia",
+        "name": "HDFC Bank Millennia Credit Card",
+        "issuer": "HDFC Bank",
+        "network": "Visa/Mastercard/Diners",
+        "rupay_upi": false,
+        "joining_fee_inr": 1000,
+        "annual_fee_inr": 1000,
+        "fee_waiver_spend_inr": 100000,
+        "primary_categories": [
+            "amazon",
+            "flipkart",
+            "myntra",
+            "swiggy",
+            "zomato",
+            "online_shopping"
+        ],
+        "cashback_summary": "5% CashPoints on Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber, BookMyShow, Tata CLiQ, Sony LIV, and Cult.fit (capped at 1000 CashPoints/month); 1% on other spends; 4 domestic lounge visits/year.",
+        "monthly_cashback_cap_inr": 1000,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "fuel",
+            "emi",
+            "wallets",
+            "rent",
+            "government"
+        ],
+        "apply_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
+    },
+    {
+        "id": "axis_ace",
+        "name": "Axis Bank ACE Credit Card",
+        "issuer": "Axis Bank",
+        "network": "Visa",
+        "rupay_upi": false,
+        "joining_fee_inr": 499,
+        "annual_fee_inr": 499,
+        "fee_waiver_spend_inr": 200000,
+        "primary_categories": [
+            "utilities",
+            "bills",
+            "swiggy",
+            "zomato",
+            "ola",
+            "everyday_spend"
+        ],
+        "cashback_summary": "5% cashback on utility bill payments & DTH/mobile recharges on Google Pay; 4% on Swiggy, Zomato, and Ola (combined cap Rs 500/month); 1.5% unlimited cashback on all other spends; 4 domestic lounge visits/year.",
+        "monthly_cashback_cap_inr": 500,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "fuel",
+            "emi",
+            "rent",
+            "wallets",
+            "jewellery",
+            "insurance",
+            "education"
+        ],
+        "apply_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card"
+    },
+    {
+        "id": "tata_neu_plus_rupay",
+        "name": "Tata Neu Plus HDFC Bank Credit Card",
+        "issuer": "HDFC Bank",
+        "network": "RuPay",
+        "rupay_upi": true,
+        "joining_fee_inr": 499,
+        "annual_fee_inr": 499,
+        "fee_waiver_spend_inr": 100000,
+        "primary_categories": [
+            "upi",
+            "rupay",
+            "tata_neu",
+            "grocery",
+            "electronics",
+            "bills"
+        ],
+        "cashback_summary": "2% back as NeuCoins on Tata Neu and partner Tata brands (up to 7% with NeuPass); 1% back on Tata Neu UPI ID spends (0.25% on other UPI); 1% on other eligible spends; 4 domestic lounge visits/year.",
+        "monthly_cashback_cap_inr": null,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "fuel",
+            "government",
+            "rent",
+            "post_transaction_emi",
+            "wallet_loads"
+        ],
+        "apply_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+    },
+    {
+        "id": "icici_coral_rupay",
+        "name": "ICICI Bank Coral RuPay Credit Card",
+        "issuer": "ICICI Bank",
+        "network": "RuPay",
+        "rupay_upi": true,
+        "joining_fee_inr": 500,
+        "annual_fee_inr": 500,
+        "fee_waiver_spend_inr": 150000,
+        "primary_categories": [
+            "upi",
+            "rupay",
+            "movies",
+            "dining",
+            "entry_level"
+        ],
+        "cashback_summary": "2 reward points per Rs 100 on retail spends; 25% off up to Rs 100 on BookMyShow and INOX movie tickets twice a month; 4 domestic airport and 4 railway lounge visits/year.",
+        "monthly_cashback_cap_inr": null,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "fuel",
+            "cash_advances"
+        ],
+        "apply_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card"
+    },
+    {
+        "id": "axis_my_zone",
+        "name": "Axis Bank MY Zone Credit Card",
+        "issuer": "Axis Bank",
+        "network": "Visa/Mastercard/RuPay",
+        "rupay_upi": true,
+        "joining_fee_inr": 500,
+        "annual_fee_inr": 500,
+        "fee_waiver_spend_inr": 150000,
+        "primary_categories": [
+            "movies",
+            "swiggy",
+            "dining",
+            "entertainment",
+            "upi"
+        ],
+        "cashback_summary": "Buy One Get One free on movie tickets via District (up to Rs 200/month); Rs 120 off on Swiggy orders above Rs 500 twice a month; complimentary SonyLIV annual subscription; 4 EDGE points per Rs 200.",
+        "monthly_cashback_cap_inr": null,
+        "emi_cashback_eligible": false,
+        "key_exclusions": [
+            "utilities",
+            "telecom",
+            "rent",
+            "wallets",
+            "government",
+            "insurance",
+            "jewellery",
+            "fuel"
+        ],
+        "apply_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card"
+    }
+]
