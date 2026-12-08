@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaroPaisa AI • Website &amp; App Development Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FDF8F2;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F7EFE5;
+      --border-warm: #E7DDD2;
+      --crimson: #9E1B24;
+      --crimson-dark: #7F141C;
+      --crimson-soft: rgba(158, 27, 36, 0.08);
+      --gold: #F59E0B;
+      --gold-bg: #FEF3C7;
+      --gold-border: #FDE68A;
+      --emerald: #047857;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --text-main: #1F1715;
+      --text-muted: #6B5E58;
+      --shadow-card: 0 6px 20px rgba(42, 24, 18, 0.06);
+      --shadow-modal: 0 24px 48px rgba(31, 23, 21, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 248, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 14px 0 12px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .star-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    /* 5-Step Discovery Progress Strip */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .progress-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .slot-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D6CBC0;
+      flex-shrink: 0;
+    }
+
+    .slot-pill.filled {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .slot-pill.filled .dot {
+      background: var(--emerald);
+    }
+
+    .slot-pill .slot-val {
+      color: #92400E;
+      background: var(--gold-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      max-width: 135px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Chat Stream */
+    .chat-main {
+      flex: 1;
+      padding: 18px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-row.assistant {
+      justify-content: flex-start;
+    }
+
+    .assistant-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 60%, #D97706 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.28);
+    }
+
+    .msg-col {
+      max-width: min(88%, 730px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-row.user .msg-col {
+      align-items: flex-end;
+      max-width: min(82%, 620px);
+    }
+
+    .bubble {
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      line-height: 1.56;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-row.user .bubble {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 14px rgba(158, 27, 36, 0.22);
+    }
+
+    .msg-row.assistant .bubble {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-warm);
+      border-top-left-radius: 4px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bubble p {
+      margin: 0 0 8px;
+    }
+
+    .bubble p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bubble ul {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+
+    .bubble li {
+      margin-bottom: 4px;
+    }
+
+    .latency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    /* Package Recommendation Cards */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .pkg-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-2px);
+      border-color: #D5C4B3;
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pkg-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-vertical {
+      background: var(--gold-bg);
+      color: #92400E;
+      border: 1px solid var(--gold-border);
+    }
+
+    .badge-match {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-time {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-warm);
+    }
+
+    .pkg-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 2px 0 4px;
+      line-height: 1.3;
+    }
+
+    .pkg-headline {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.42;
+    }
+
+    .pkg-price-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .pkg-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .pkg-price-note {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tech-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-warm);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .pkg-details {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-warm);
+      padding-top: 8px;
+    }
+
+    .pkg-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .pkg-details ul {
+      margin: 4px 0 6px;
+      padding-left: 16px;
+    }
+
+    .pkg-details li {
+      margin-bottom: 3px;
+    }
+
+    .pkg-support {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+
+    .cta-btn {
+      width: 100%;
+      background: var(--crimson);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--crimson-dark);
+    }
+
+    /* Typing Indicator */
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      opacity: 0.35;
+      animation: pulseDot 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Bottom Composer Area */
+    .composer-dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 15;
+      background: linear-gradient(to top, var(--bg-cream) 82%, rgba(253, 248, 242, 0));
+      padding: 10px 0 16px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .chip-btn.sample-chip {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: #92400E;
+    }
+
+    .chip-btn.sample-chip:hover:not(:disabled) {
+      background: #FDE68A;
+      border-color: var(--gold);
+      color: #78350F;
+    }
+
+    .input-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease;
+    }
+
+    .input-bar:focus-within {
+      border-color: var(--crimson);
+    }
+
+    .input-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 0;
+      min-width: 0;
+    }
+
+    .input-bar input::placeholder {
+      color: #9A8D86;
+    }
+
+    .send-btn {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--crimson-dark);
+    }
+
+    .send-btn:disabled,
+    .chip-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(31, 23, 21, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .close-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .weight-row {
+      margin-bottom: 10px;
+    }
+
+    .weight-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .weight-track {
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .weight-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      border-radius: 999px;
+    }
+
+    .stage-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    .stage-item strong {
+      color: var(--crimson);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--bg-cream);
+      color: var(--text-main);
+    }
+
+    .form-group input:focus {
+      outline: 2px solid rgba(158, 27, 36, 0.25);
+      border-color: var(--crimson);
+    }
+
+    .confirm-box {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 0 10px;
+      }
+      .msg-col {
+        max-width: 92%;
+      }
+      .pkg-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-sub {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Brand Header -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="star-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">MaroPaisa AI</h1>
+            <p class="brand-sub">Website &amp; App Development Advisor</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ghost-btn" id="rankingLogicBtn">Ranking Logic</button>
+          <button type="button" class="ghost-btn" id="newChatBtn">New Chat</button>
+        </div>
+      </div>
+
+      <!-- 5-Step Discovery Progress Strip -->
+      <div class="progress-strip" id="progressStrip" aria-label="Discovery Progress"></div>
+    </header>
+
+    <!-- Conversational Chat Stream -->
+    <main class="chat-main" id="chatContainer"></main>
+
+    <!-- Quick Chips & Input Dock -->
+    <footer class="composer-dock">
+      <div class="chips-row" id="chipsRow"></div>
+      <form class="input-bar" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Tell me what you're building, target budget in ₹, or ask a tech question..."
+          autocomplete="off"
+          maxlength="1000"
+          required
+        />
+        <button type="submit" class="send-btn" id="sendBtn">Send</button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Ranking Logic Modal -->
+  <div class="modal-backdrop" id="rankingModal" role="dialog" aria-modal="true" aria-labelledby="rankingModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="rankingModalTitle">Discovery Flow &amp; Hybrid Ranking Logic</h2>
+        <button type="button" class="close-btn" id="closeRankingBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="rankingModalBody">Loading discovery configuration...</div>
+    </div>
+  </div>
+
+  <!-- Book Free Architecture Call Modal -->
+  <div class="modal-backdrop" id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="callbackModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="callbackModalTitle">Book Free Architecture Call</h2>
+        <button type="button" class="close-btn" id="closeCallbackBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="callbackForm">
+        <div class="form-group">
+          <label for="cbPackage">Selected Package</label>
+          <input type="text" id="cbPackage" readonly />
+        </div>
+        <div class="form-group">
+          <label for="cbName">Your Name</label>
+          <input type="text" id="cbName" placeholder="e.g., Rohan Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="cbPhone">WhatsApp / Phone Number</label>
+          <input type="tel" id="cbPhone" placeholder="e.g., +91 98765 43210" required />
+        </div>
+        <button type="submit" class="cta-btn">Confirm Free Architecture Call</button>
+      </form>
+      <div id="callbackConfirm" class="confirm-box" style="display: none; margin-top: 12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.location.protocol.startsWith("http")
+      ? window.location.origin
+      : "http://127.0.0.1:8000";
+
+    const OPENING_MESSAGE =
+      "Hi! I'm your MaroPaisa Website & App Advisor. Tell me what you're planning to build—a business website, an e-commerce store, or an Android/iOS mobile app—and I'll recommend the best package, tech stack, and ₹ estimate.";
+
+    const INITIAL_CHIPS = [
+      "Business Website",
+      "Android + iOS App",
+      "E-Commerce Store",
+      "Website + Mobile App",
+    ];
+
+    const SAMPLE_PROMPT =
+      "I need a D2C e-commerce website and Android app with Razorpay UPI under ₹2,50,000 in 8 weeks";
+
+    const DISCOVERY_STEPS = [
+      { key: "platform", label: "Platform" },
+      { key: "business_type", label: "Business" },
+      { key: "core_features", label: "Features" },
+      { key: "budget_inr", label: "Budget" },
+      { key: "timeline_weeks", label: "Timeline" },
+    ];
+
+    const STAR_SVG = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#FFFFFF"/>
+      </svg>`;
+
+    let chatHistory = [];
+    let collectedSlots = {};
+    let currentChips = [...INITIAL_CHIPS];
+    let isLoading = false;
+
+    const chatContainer = document.getElementById("chatContainer");
+    const progressStrip = document.getElementById("progressStrip");
+    const chipsRow = document.getElementById("chipsRow");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    const rankingModal = document.getElementById("rankingModal");
+    const rankingModalBody = document.getElementById("rankingModalBody");
+    const callbackModal = document.getElementById("callbackModal");
+    const callbackForm = document.getElementById("callbackForm");
+    const callbackConfirm = document.getElementById("callbackConfirm");
+
+    /** Escape untrusted strings before inserting into HTML. */
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /** Safely format basic Markdown (**bold**, bullet lists, line breaks) after XSS escaping. */
+    function formatSafeMarkdown(rawText) {
+      const escaped = escapeHtml(rawText);
+      const lines = escaped.split(/\r?\n/);
+      const htmlParts = [];
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        const bolded = line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        if (/^[-*•]\s+/.test(line)) {
+          if (!inList) {
+            htmlParts.push("<ul>");
+            inList = true;
+          }
+          htmlParts.push(`<li>${bolded.replace(/^[-*•]\s+/, "")}</li>`);
+        } else {
+          if (inList) {
+            htmlParts.push("</ul>");
+            inList = false;
+          }
+          if (line.length > 0) {
+            htmlParts.push(`<p>${bolded}</p>`);
+          }
+        }
+      }
+      if (inList) htmlParts.push("</ul>");
+      return htmlParts.join("") || `<p>${escaped}</p>`;
+    }
+
+    /** Format captured slot values neatly for the 5-step progress strip. */
+    function formatSlotValue(key, value) {
+      if (value === null || value === undefined || value === "") return "";
+      if (key === "budget_inr" && typeof value === "number") {
+        return `₹${value.toLocaleString("en-IN")}`;
+      }
+      if (key === "timeline_weeks" && typeof value === "number") {
+        return `${value} wk${value === 1 ? "" : "s"}`;
+      }
+      return String(value);
+    }
+
+    /** Render the 5-step discovery slot strip. */
+    function renderProgressStrip() {
+      progressStrip.innerHTML = DISCOVERY_STEPS.map((step) => {
+        const rawVal = collectedSlots[step.key];
+        const formatted = formatSlotValue(step.key, rawVal);
+        const isFilled = Boolean(formatted);
+        const valBadge = isFilled
+          ? `<span class="slot-val" title="${escapeHtml(formatted)}">${escapeHtml(formatted)}</span>`
+          : "";
+        return `
+          <div class="slot-pill ${isFilled ? "filled" : ""}">
+            <span class="dot"></span>
+            <span>${escapeHtml(step.label)}</span>
+            ${valBadge}
+          </div>`;
+      }).join("");
+    }
+
+    /** Render clickable quick-reply chips + gold "Try a sample answer" pill. */
+    function renderChips() {
+      const chipButtons = (currentChips || []).map(
+        (chip) =>
+          `<button type="button" class="chip-btn" ${isLoading ? "disabled" : ""} data-chip="${escapeHtml(chip)}">${escapeHtml(chip)}</button>`
+      );
+      chipButtons.push(
+        `<button type="button" class="chip-btn sample-chip" id="sampleAnswerBtn" ${isLoading ? "disabled" : ""}>✨ Try a sample answer</button>`
+      );
+      chipsRow.innerHTML = chipButtons.join("");
+
+      chipsRow.querySelectorAll("[data-chip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sendMessage(btn.getAttribute("data-chip"));
+        });
+      });
+
+      const sampleBtn = document.getElementById("sampleAnswerBtn");
+      if (sampleBtn) {
+        sampleBtn.addEventListener("click", () => {
+          chatInput.value = SAMPLE_PROMPT;
+          chatInput.focus();
+        });
+      }
+    }
+
+    /** Build HTML for recommended service package cards. */
+    function buildPackagesHtml(packages) {
+      if (!Array.isArray(packages) || packages.length === 0) return "";
+      const cardsHtml = packages
+        .map((pkg) => {
+          const name = escapeHtml(pkg.name || "Service Package");
+          const vertical = escapeHtml(pkg.vertical || "Package");
+          const matchScore = pkg.match_score !== undefined ? `${escapeHtml(pkg.match_score)}% Match` : "";
+          const timeline = escapeHtml(pkg.timeline_weeks || "");
+          const headline = escapeHtml(pkg.headline_value || "");
+          const priceRange = escapeHtml(pkg.price_range_inr || "");
+          const startingPrice =
+            typeof pkg.starting_price_inr === "number"
+              ? `Starts at ₹${pkg.starting_price_inr.toLocaleString("en-IN")} + 18% GST`
+              : "";
+          const techHtml = (pkg.tech_stack || [])
+            .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
+            .join("");
+          const deliverablesHtml = (pkg.deliverables || [])
+            .map((d) => `<li>${escapeHtml(d)}</li>`)
+            .join("");
+          const support = escapeHtml(pkg.post_launch_support || "");
+          const ctaText = escapeHtml(pkg.cta_action || "Book Free Architecture Call");
+
+          return `
+            <article class="pkg-card">
+              <div>
+                <div class="pkg-top">
+                  <span class="pkg-badge badge-vertical">${vertical}</span>
+                  ${matchScore ? `<span class="pkg-badge badge-match">${matchScore}</span>` : ""}
+                  ${timeline ? `<span class="pkg-badge badge-time">${timeline}</span>` : ""}
+                </div>
+                <h3 class="pkg-title">${name}</h3>
+                <p class="pkg-headline">${headline}</p>
+              </div>
+              <div class="pkg-price-box">
+                <div class="pkg-price">${priceRange}</div>
+                ${startingPrice ? `<div class="pkg-price-note">${escapeHtml(startingPrice)}</div>` : ""}
+              </div>
+              <div class="tech-tags">${techHtml}</div>
+              <details class="pkg-details">
+                <summary>View deliverables &amp; support</summary>
+                <ul>${deliverablesHtml}</ul>
+                ${support ? `<p class="pkg-support"><strong>Support:</strong> ${support}</p>` : ""}
+              </details>
+              <button type="button" class="cta-btn" data-book-pkg="${name}">${ctaText}</button>
+            </article>`;
+        })
+        .join("");
+
+      return `<div class="pkg-grid">${cardsHtml}</div>`;
+    }
+
+    /** Append a user or assistant message bubble to the chat stream. */
+    function appendMessage(role, text, options = {}) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+
+      if (role === "assistant") {
+        const avatar = document.createElement("div");
+        avatar.className = "assistant-avatar";
+        avatar.innerHTML = STAR_SVG;
+        row.appendChild(avatar);
+      }
+
+      const col = document.createElement("div");
+      col.className = "msg-col";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerHTML =
+        role === "user" ? `<p>${escapeHtml(text)}</p>` : formatSafeMarkdown(text);
+      col.appendChild(bubble);
+
+      if (role === "assistant" && options.packages && options.packages.length > 0) {
+        const gridWrap = document.createElement("div");
+        gridWrap.innerHTML = buildPackagesHtml(options.packages);
+        col.appendChild(gridWrap.firstElementChild);
+
+        col.querySelectorAll("[data-book-pkg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openCallbackModal(btn.getAttribute("data-book-pkg"));
+          });
+        });
+      }
+
+      if (role === "assistant" && typeof options.latencyMs === "number") {
+        const pill = document.createElement("div");
+        pill.className = "latency-pill";
+        pill.textContent = `⚡ ${options.latencyMs} ms`;
+        col.appendChild(pill);
+      }
+
+      row.appendChild(col);
+      chatContainer.appendChild(row);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    /** Show animated typing indicator while awaiting /chat response. */
+    function showTypingIndicator() {
+      const row = document.createElement("div");
+      row.className = "msg-row assistant";
+      row.id = "typingIndicator";
+      row.innerHTML = `
+        <div class="assistant-avatar">${STAR_SVG}</div>
+        <div class="msg-col">
+          <div class="bubble">
+            <div class="typing-dots" aria-label="Thinking">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>`;
+      chatContainer.appendChild(row);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById("typingIndicator");
+      if (el) el.remove();
+    }
+
+    /** Send a message to POST /chat and update state cleanly. */
+    async function sendMessage(rawText) {
+      const text = (rawText || "").trim();
+      if (!text || isLoading) return;
+
+      isLoading = true;
+      sendBtn.disabled = true;
+      chatInput.value = "";
+      renderChips();
+
+      appendMessage("user", text);
+      showTypingIndicator();
+
+      try {
+        const response = await fetch(`${API_BASE}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            chat_history: chatHistory,
+            collected_slots: collectedSlots,
+          }),
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.detail || `Server error (${response.status})`);
+        }
+
+        removeTypingIndicator();
+
+        const reply = data.reply || "Here are the closest options for your build.";
+        collectedSlots = data.collected_slots || collectedSlots;
+        currentChips = Array.isArray(data.quick_chips) ? data.quick_chips : [];
+        chatHistory.push({ role: "user", content: text });
+        chatHistory.push({ role: "assistant", content: reply });
+
+        renderProgressStrip();
+        appendMessage("assistant", reply, {
+          packages: data.recommended_packages || [],
+          latencyMs: data.latency_ms,
+        });
+      } catch (err) {
+        removeTypingIndicator();
+        appendMessage(
+          "assistant",
+          `Sorry, I couldn't reach the advisor service right now (${err.message}). Please try again.`
+        );
+      } finally {
+        isLoading = false;
+        sendBtn.disabled = false;
+        renderChips();
+        chatInput.focus();
+      }
+    }
+
+    /** Reset chat session back to initial opening state. */
+    function resetChat() {
+      chatHistory = [];
+      collectedSlots = {};
+      currentChips = [...INITIAL_CHIPS];
+      chatContainer.innerHTML = "";
+      renderProgressStrip();
+      renderChips();
+      appendMessage("assistant", OPENING_MESSAGE);
+      chatInput.focus();
+    }
+
+    /** Open Ranking Logic modal and fetch GET /questionnaire. */
+    async function openRankingModal() {
+      rankingModal.classList.add("open");
+      rankingModalBody.innerHTML = "<p style='color: var(--text-muted);'>Loading discovery flow...</p>";
+      try {
+        const res = await fetch(`${API_BASE}/questionnaire`);
+        const data = await res.json();
+        const weights = data.ranking_weights || {};
+        const stages = data.stages || [];
+
+        const weightLabels = {
+          platform_fit: "Platform Fit",
+          domain_and_feature_fit: "Domain & Feature Fit",
+          budget_fit: "Budget Fit",
+          timeline_and_value: "Timeline & Value",
+        };
+
+        const weightsHtml = Object.entries(weights)
+          .map(([k, v]) => {
+            const pct = Math.round(Number(v) * 100);
+            return `
+              <div class="weight-row">
+                <div class="weight-label">
+                  <span>${escapeHtml(weightLabels[k] || k)}</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="weight-track"><div class="weight-fill" style="width:${pct}%"></div></div>
+              </div>`;
+          })
+          .join("");
+
+        const stagesHtml = stages
+          .map(
+            (s) => `
+            <div class="stage-item">
+              <strong>Stage ${escapeHtml(s.stage)} (${escapeHtml(s.slot)}):</strong>
+              ${escapeHtml(s.question)}
+              <div style="color: var(--text-muted); margin-top: 3px;">Why: ${escapeHtml(s.why_we_ask)}</div>
+            </div>`
+          )
+          .join("");
+
+        rankingModalBody.innerHTML = `
+          <h3 style="font-size:0.88rem; margin:0 0 10px;">Scoring Weights</h3>
+          ${weightsHtml}
+          <h3 style="font-size:0.88rem; margin:16px 0 6px;">5-Stage Adaptive Discovery</h3>
+          ${stagesHtml}`;
+      } catch (err) {
+        rankingModalBody.innerHTML = `<p style="color: var(--crimson);">Failed to load ranking logic: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    /** Open Book Free Architecture Call modal pre-filled with chosen package. */
+    function openCallbackModal(packageName) {
+      document.getElementById("cbPackage").value = packageName || "Custom Architecture Call";
+      document.getElementById("cbName").value = "";
+      document.getElementById("cbPhone").value = "";
+      callbackConfirm.style.display = "none";
+      callbackForm.style.display = "block";
+      callbackModal.classList.add("open");
+      document.getElementById("cbName").focus();
+    }
+
+    /* Event Listeners */
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(chatInput.value);
+    });
+
+    document.getElementById("newChatBtn").addEventListener("click", resetChat);
+    document.getElementById("rankingLogicBtn").addEventListener("click", openRankingModal);
+    document.getElementById("closeRankingBtn").addEventListener("click", () => rankingModal.classList.remove("open"));
+    document.getElementById("closeCallbackBtn").addEventListener("click", () => callbackModal.classList.remove("open"));
+
+    [rankingModal, callbackModal].forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+
+    callbackForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pkg = document.getElementById("cbPackage").value.trim();
+      const name = document.getElementById("cbName").value.trim();
+      const phone = document.getElementById("cbPhone").value.trim();
+      if (!name || !phone) return;
+
+      callbackForm.style.display = "none";
+      callbackConfirm.style.display = "block";
+      callbackConfirm.innerHTML =
+        `Thanks, ${escapeHtml(name)}! Your free architecture call for ` +
+        `<strong>${escapeHtml(pkg)}</strong> is confirmed. Our MaroPaisa solutions architect ` +
+        `will reach out on <strong>${escapeHtml(phone)}</strong> shortly.`;
+    });
+
+    /* Initialize Page */
+    resetChat();
+  </script>
+</body>
+</html>
