@@ -1,0 +1,933 @@
+[
+  {
+    "package_id": "web_starter_landing",
+    "name": "High-Converting Business Landing Page",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "service_booking"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Tailwind CSS",
+      "TypeScript",
+      "Vercel"
+    ],
+    "starting_price_inr": 18000,
+    "price_range_inr": "₹18,000 – ₹28,000",
+    "timeline_weeks": "1 week",
+    "min_weeks": 1,
+    "headline_value": "Launch a fast, mobile-first lead-generation landing page engineered to convert ad and organic traffic within 7 days.",
+    "deliverables": [
+      "Custom responsive UI/UX landing page (up to 6 sections)",
+      "Lead capture form with instant email & WhatsApp routing",
+      "On-page SEO meta tags, OpenGraph & schema markup",
+      "Core Web Vitals optimization (90+ Lighthouse score)",
+      "Production deployment with SSL & custom domain setup"
+    ],
+    "integrations": [
+      "WhatsApp Click-to-Chat",
+      "Google Analytics 4",
+      "Meta Pixel",
+      "Google Search Console"
+    ],
+    "post_launch_support": "15 days free bug-fix warranty; optional AMC at ₹2,500/quarter",
+    "recurring_third_party_costs": "Domain ~₹900/yr; free-tier Vercel/Cloudflare hosting or ~₹500/mo VPS",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_corporate_cms",
+    "name": "Multi-Page Corporate Website + Headless CMS",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "b2b"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Sanity CMS",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "starting_price_inr": 35000,
+    "price_range_inr": "₹35,000 – ₹55,000",
+    "timeline_weeks": "2 weeks",
+    "min_weeks": 2,
+    "headline_value": "Empower your marketing team to publish blogs, case studies, and service pages without developer dependency.",
+    "deliverables": [
+      "Up to 10 custom-designed corporate pages (Home, About, Services, Contact, Careers)",
+      "Sanity Headless CMS for blogs, team profiles, and case studies",
+      "Dynamic XML sitemap, structured SEO data & fast static generation",
+      "Lead capture forms with spam protection and CRM webhook",
+      "Team CMS training session & handoff documentation"
+    ],
+    "integrations": [
+      "Sanity CMS",
+      "HubSpot / Zoho CRM Webhook",
+      "Google Analytics 4",
+      "WhatsApp Business Widget"
+    ],
+    "post_launch_support": "30 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Domain ~₹900/yr; Sanity free tier (paid from $15/mo if high volume); hosting ~₹0–₹1,200/mo",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_local_booking",
+    "name": "Clinic, Salon & Service Booking Website",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "msme",
+      "service_booking",
+      "healthcare"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Tailwind CSS",
+      "Calendly / Cal.com",
+      "WhatsApp Business API"
+    ],
+    "starting_price_inr": 45000,
+    "price_range_inr": "₹45,000 – ₹70,000",
+    "timeline_weeks": "2–3 weeks",
+    "min_weeks": 2,
+    "headline_value": "Automate appointment scheduling, advance booking deposits, and WhatsApp reminders to cut no-shows.",
+    "deliverables": [
+      "Service catalog & practitioner/branch showcase pages",
+      "Real-time slot booking calendar with automated confirmations",
+      "Razorpay advance booking / consultation fee collection",
+      "Automated WhatsApp & SMS appointment reminder workflows",
+      "Google Maps embed & local SEO optimization"
+    ],
+    "integrations": [
+      "Calendly / Cal.com",
+      "WhatsApp Business API",
+      "Razorpay",
+      "Google Maps"
+    ],
+    "post_launch_support": "30 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "WhatsApp API conversation charges ~₹0.40–₹0.80/msg; hosting ~₹1,000/mo; Razorpay ~2% per txn",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_d2c_shopify",
+    "name": "D2C E-Commerce Storefront with Razorpay & Shiprocket",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "d2c",
+      "ecommerce",
+      "startup",
+      "msme"
+    ],
+    "tech_stack": [
+      "Shopify",
+      "Liquid",
+      "Tailwind CSS",
+      "Razorpay Magic Checkout"
+    ],
+    "starting_price_inr": 55000,
+    "price_range_inr": "₹55,000 – ₹90,000",
+    "timeline_weeks": "3 weeks",
+    "min_weeks": 3,
+    "headline_value": "Launch a high-AOV Indian D2C store with one-click UPI checkout, COD verification, and automated pan-India shipping.",
+    "deliverables": [
+      "Custom-branded Shopify storefront with mobile-first PDP & cart drawer",
+      "Razorpay UPI, card, netbanking & RTO-protected COD checkout",
+      "Shiprocket automated AWB generation, tracking & NDR setup",
+      "Product catalog upload (up to 50 SKUs), collections & GST invoice app",
+      "Meta CAPI & Google Ads conversion tracking setup"
+    ],
+    "integrations": [
+      "Razorpay",
+      "Shiprocket",
+      "WhatsApp Abandoned Cart",
+      "Meta Conversions API"
+    ],
+    "post_launch_support": "30 days free support; optional AMC at ₹8,000/month for CRO & catalog updates",
+    "recurring_third_party_costs": "Shopify Basic ~₹1,994/mo; payment gateway ~2% per txn; Shiprocket courier charges per shipment",
+    "value_score": 10,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_custom_ecommerce",
+    "name": "Custom Headless E-Commerce Web App",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "d2c",
+      "ecommerce",
+      "startup"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Razorpay"
+    ],
+    "starting_price_inr": 120000,
+    "price_range_inr": "₹1,20,000 – ₹1,85,000",
+    "timeline_weeks": "5–6 weeks",
+    "min_weeks": 5,
+    "headline_value": "Own 100% of your e-commerce codebase and eliminate SaaS platform commissions with a custom headless storefront.",
+    "deliverables": [
+      "Custom Next.js storefront with faceted search, filters & wishlist",
+      "Node.js + PostgreSQL backend for inventory, orders, coupons & GST",
+      "Admin operations dashboard for SKU, order & refund management",
+      "Razorpay UPI/card checkout & Shiprocket/Delhivery shipping APIs",
+      "Customer order tracking portal & automated email/WhatsApp alerts"
+    ],
+    "integrations": [
+      "Razorpay",
+      "Shiprocket / Delhivery",
+      "AWS S3 / Cloudflare R2",
+      "WhatsApp Business API"
+    ],
+    "post_launch_support": "45 days free bug-fix warranty; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud VPS + managed PostgreSQL ~₹2,500–₹4,500/mo; CDN & transactional email ~₹800/mo",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_edtech_lms",
+    "name": "Online Course & Coaching LMS Web Portal",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "edtech",
+      "startup",
+      "msme"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Bunny.net Stream"
+    ],
+    "starting_price_inr": 140000,
+    "price_range_inr": "₹1,40,000 – ₹2,10,000",
+    "timeline_weeks": "6 weeks",
+    "min_weeks": 6,
+    "headline_value": "Monetize recorded courses, mock tests, and live cohorts on your own white-label LMS with zero revenue share.",
+    "deliverables": [
+      "Student portal with course curriculum, progress tracking & certificates",
+      "Protected HLS video streaming with domain lock & watermarking",
+      "Quiz/test-series module with timer, negative marking & leaderboard",
+      "Instructor/admin dashboard for batch, coupon & payout management",
+      "Razorpay course checkout & automated GST invoice PDFs"
+    ],
+    "integrations": [
+      "Razorpay",
+      "Bunny.net / Cloudflare Stream",
+      "Zoom / Google Meet",
+      "WhatsApp Business API"
+    ],
+    "post_launch_support": "45 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud server ~₹3,000/mo; video streaming bandwidth ~₹1,000–₹4,000/mo depending on watch hours",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_realestate_listing",
+    "name": "Real Estate Property Portal with Map & Lead CRM",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "realestate",
+      "msme",
+      "marketplace"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Mapbox",
+      "PostgreSQL",
+      "Node.js"
+    ],
+    "starting_price_inr": 110000,
+    "price_range_inr": "₹1,10,000 – ₹1,70,000",
+    "timeline_weeks": "5 weeks",
+    "min_weeks": 5,
+    "headline_value": "Capture high-intent property buyers with interactive map search, EMI calculators, and instant site-visit lead routing.",
+    "deliverables": [
+      "Property listing portal with BHK, budget, locality & RERA filters",
+      "Interactive Mapbox cluster view & nearby landmark pins",
+      "Built-in home loan EMI calculator & floor-plan brochure downloads",
+      "Broker/builder admin panel & lead assignment CRM pipeline",
+      "WhatsApp & email instant alerts for site-visit bookings"
+    ],
+    "integrations": [
+      "Mapbox",
+      "WhatsApp Business API",
+      "Zoho / LeadSquared Webhook",
+      "Cloudinary"
+    ],
+    "post_launch_support": "30 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud hosting + PostgreSQL ~₹2,000/mo; Mapbox free up to 50k map loads/mo",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_b2b_catalog",
+    "name": "B2B Wholesale Catalog & RFQ Quote Portal",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "b2b",
+      "msme",
+      "ecommerce"
+    ],
+    "tech_stack": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "starting_price_inr": 95000,
+    "price_range_inr": "₹95,000 – ₹1,45,000",
+    "timeline_weeks": "4–5 weeks",
+    "min_weeks": 4,
+    "headline_value": "Digitize dealer ordering and bulk Request-for-Quote (RFQ) workflows with tiered MOQ pricing and GST billing.",
+    "deliverables": [
+      "B2B product catalog with MOQ rules, HSN codes & bulk CSV import",
+      "Dealer login with GSTIN verification & custom tier pricing",
+      "Multi-item RFQ cart & downloadable PDF proforma quotation generator",
+      "Sales team admin dashboard for quote negotiation & order tracking",
+      "ERP/Tally webhook export for invoices and dispatch status"
+    ],
+    "integrations": [
+      "Tally / Zoho Books Webhook",
+      "GSTIN Lookup API",
+      "Razorpay / NEFT Payment Links",
+      "WhatsApp Business API"
+    ],
+    "post_launch_support": "30 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud hosting + DB ~₹2,000/mo; GSTIN API credits ~₹500/mo",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_saas_mvp",
+    "name": "SaaS MVP Web Application with Auth & Subscriptions",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "saas",
+      "startup",
+      "b2b"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Stripe & Razorpay"
+    ],
+    "starting_price_inr": 180000,
+    "price_range_inr": "₹1,80,000 – ₹2,80,000",
+    "timeline_weeks": "6–8 weeks",
+    "min_weeks": 6,
+    "headline_value": "Go from product spec to a multi-tenant, revenue-ready SaaS MVP with billing, RBAC, and clean API docs.",
+    "deliverables": [
+      "Multi-tenant SaaS dashboard with role-based access control (RBAC)",
+      "Email/OAuth authentication, workspace invites & audit logs",
+      "Recurring subscription billing with Razorpay (INR) & Stripe (global)",
+      "Core product workflow APIs in FastAPI with OpenAPI/Swagger docs",
+      "Dockerized CI/CD deployment with staging & production environments"
+    ],
+    "integrations": [
+      "Razorpay Subscriptions",
+      "Stripe Billing",
+      "Clerk / Auth0 / JWT",
+      "PostHog / Sentry"
+    ],
+    "post_launch_support": "45 days free bug-fix warranty; optional dedicated sprint retainer",
+    "recurring_third_party_costs": "Cloud compute + managed DB ~₹3,000–₹6,000/mo; transactional email & monitoring ~₹1,000/mo",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_ai_chatbot_suite",
+    "name": "Business Website + Custom AI Support & Lead Agent",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "d2c",
+      "saas"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "FastAPI",
+      "LangChain",
+      "FAISS / pgvector"
+    ],
+    "starting_price_inr": 85000,
+    "price_range_inr": "₹85,000 – ₹1,30,000",
+    "timeline_weeks": "3–4 weeks",
+    "min_weeks": 3,
+    "headline_value": "Automate 24/7 customer support and qualify inbound leads using a RAG AI agent trained on your business docs.",
+    "deliverables": [
+      "Modern responsive business website (up to 7 pages)",
+      "Embedded AI chat widget trained on PDFs, FAQs & product catalogs",
+      "Guardrailed RAG pipeline with citation accuracy & human handoff",
+      "Automatic lead capture (name, phone, intent) synced to CRM/Sheets",
+      "Admin knowledge-base uploader for instant document updates"
+    ],
+    "integrations": [
+      "OpenAI / Groq / Gemini API",
+      "Google Sheets / HubSpot CRM",
+      "WhatsApp Alert Webhook",
+      "Google Analytics 4"
+    ],
+    "post_launch_support": "30 days free tuning & support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Backend + vector DB hosting ~₹1,800/mo; LLM API usage ~₹800–₹3,000/mo based on chat volume",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "web_speed_seo_revamp",
+    "name": "Website Redesign, Core Web Vitals & Technical SEO Overhaul",
+    "vertical": "Website Development",
+    "platform_tags": [
+      "website"
+    ],
+    "business_types": [
+      "msme",
+      "d2c",
+      "b2b",
+      "startup"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Tailwind CSS",
+      "Cloudflare",
+      "Lighthouse 95+"
+    ],
+    "starting_price_inr": 30000,
+    "price_range_inr": "₹30,000 – ₹50,000",
+    "timeline_weeks": "2 weeks",
+    "min_weeks": 2,
+    "headline_value": "Turn a slow legacy website into a modern, 95+ Lighthouse storefront that ranks higher and cuts bounce rates.",
+    "deliverables": [
+      "UI/UX refresh for key landing, service & conversion pages",
+      "Core Web Vitals optimization (LCP < 2.0s, CLS < 0.05, WebP/AVIF media)",
+      "Technical SEO audit, 301 redirects, schema markup & sitemap fixes",
+      "Mobile responsiveness overhaul across iOS & Android viewports",
+      "Before/after PageSpeed & Search Console verification report"
+    ],
+    "integrations": [
+      "Cloudflare CDN",
+      "Google Search Console",
+      "Google Analytics 4",
+      "Microsoft Clarity"
+    ],
+    "post_launch_support": "15 days free post-launch monitoring & fixes",
+    "recurring_third_party_costs": "Cloudflare free plan; existing domain & hosting charges only",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_pwa_lite",
+    "name": "Progressive Web App (PWA) Installable Mobile Experience",
+    "vertical": "App Development",
+    "platform_tags": [
+      "pwa",
+      "website"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "d2c",
+      "service_booking"
+    ],
+    "tech_stack": [
+      "Next.js PWA",
+      "Workbox",
+      "Tailwind CSS",
+      "Firebase Cloud Messaging"
+    ],
+    "starting_price_inr": 65000,
+    "price_range_inr": "₹65,000 – ₹95,000",
+    "timeline_weeks": "3 weeks",
+    "min_weeks": 3,
+    "headline_value": "Deliver an installable app-like experience with push notifications and offline caching at one-third the native app cost.",
+    "deliverables": [
+      "Mobile-first app shell with bottom navigation & Add-to-Home-Screen prompt",
+      "Service worker caching for instant repeat loads & offline fallback",
+      "Web push notifications for promos, order updates & reminders",
+      "OTP / magic-link login & Razorpay UPI mobile checkout",
+      "Chrome & Safari PWA manifest compliance + Play Store TWA packaging option"
+    ],
+    "integrations": [
+      "Firebase Cloud Messaging",
+      "Razorpay",
+      "WhatsApp Deep Links",
+      "Google Analytics 4"
+    ],
+    "post_launch_support": "30 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud hosting ~₹1,000–₹1,800/mo; Firebase Spark/Blaze free tier for push",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_android_mvp",
+    "name": "Native Android Business MVP App",
+    "vertical": "App Development",
+    "platform_tags": [
+      "android"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "service_booking",
+      "b2b"
+    ],
+    "tech_stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Firebase",
+      "REST / FastAPI"
+    ],
+    "starting_price_inr": 110000,
+    "price_range_inr": "₹1,10,000 – ₹1,65,000",
+    "timeline_weeks": "4–5 weeks",
+    "min_weeks": 4,
+    "headline_value": "Validate your India-first mobile product rapidly on Android with native Kotlin performance and Play Store release.",
+    "deliverables": [
+      "Material 3 UI/UX design & native Kotlin Jetpack Compose app",
+      "Phone OTP authentication, user profile & core business workflows",
+      "Firebase push notifications, Crashlytics & analytics setup",
+      "Lightweight web admin panel to manage users & app content",
+      "Google Play Console production release & closed-testing compliance"
+    ],
+    "integrations": [
+      "Firebase Auth & FCM",
+      "Razorpay Android SDK",
+      "Google Maps SDK",
+      "Crashlytics"
+    ],
+    "post_launch_support": "30 days free bug-fix warranty; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Google Play Console $25 one-time; Firebase/cloud backend ~₹1,500/mo",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_flutter_business",
+    "name": "Cross-Platform Business App (iOS + Android via Flutter)",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "service_booking",
+      "saas"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Node.js / FastAPI"
+    ],
+    "starting_price_inr": 175000,
+    "price_range_inr": "₹1,75,000 – ₹2,60,000",
+    "timeline_weeks": "6–8 weeks",
+    "min_weeks": 6,
+    "headline_value": "Ship simultaneously to both Android and iOS from a single Flutter codebase, cutting development time and cost by ~40%.",
+    "deliverables": [
+      "Custom Figma UI/UX & responsive Flutter app for Android and iOS",
+      "OTP/Google/Apple Sign-In authentication & role-based screens",
+      "Backend REST APIs + admin web panel for data & user control",
+      "Razorpay UPI/card integration & real-time push notifications",
+      "End-to-end Google Play Store & Apple App Store submission"
+    ],
+    "integrations": [
+      "Firebase",
+      "Razorpay",
+      "Apple & Google Sign-In",
+      "Sentry / Crashlytics"
+    ],
+    "post_launch_support": "45 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Play Console $25 one-time; Apple Developer $99/yr (~₹8,500/yr); cloud ~₹2,000/mo",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_react_native_d2c",
+    "name": "D2C Shopping Mobile App (iOS + Android)",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios"
+    ],
+    "business_types": [
+      "d2c",
+      "ecommerce",
+      "startup"
+    ],
+    "tech_stack": [
+      "React Native",
+      "TypeScript",
+      "Shopify / Node.js",
+      "Razorpay UPI"
+    ],
+    "starting_price_inr": 240000,
+    "price_range_inr": "₹2,40,000 – ₹3,40,000",
+    "timeline_weeks": "8–10 weeks",
+    "min_weeks": 8,
+    "headline_value": "Boost repeat D2C customer orders by 2x with native mobile browsing, UPI intent checkout, and targeted push campaigns.",
+    "deliverables": [
+      "Native-feel iOS & Android shopping app synced with existing store catalog",
+      "Smart search, wishlist, cart, coupon engine & live order tracking",
+      "Razorpay UPI intent flow (GPay/PhonePe/Paytm) & COD support",
+      "Automated push notifications for back-in-stock, drops & cart recovery",
+      "Play Store & App Store deployment with app store screenshots"
+    ],
+    "integrations": [
+      "Razorpay UPI",
+      "Shopify Storefront API",
+      "Shiprocket Tracking",
+      "OneSignal / FCM"
+    ],
+    "post_launch_support": "45 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Play Console $25 one-time; Apple Developer $99/yr; backend/push ~₹2,500/mo",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_food_delivery_suite",
+    "name": "Restaurant Ordering & Live Delivery App Suite",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios",
+      "website"
+    ],
+    "business_types": [
+      "d2c",
+      "ecommerce",
+      "service_booking",
+      "msme"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "Node.js",
+      "PostgreSQL",
+      "Google Maps & Socket.io"
+    ],
+    "starting_price_inr": 350000,
+    "price_range_inr": "₹3,50,000 – ₹5,00,000",
+    "timeline_weeks": "10–12 weeks",
+    "min_weeks": 10,
+    "headline_value": "Save 20–25% aggregator commissions by launching your own branded ordering app with live rider GPS tracking.",
+    "deliverables": [
+      "Customer app (iOS & Android) with menu customization, combos & reorder",
+      "Delivery partner Android app with live GPS tracking & status updates",
+      "Restaurant/kitchen admin web dashboard with KOT print & stock toggles",
+      "Razorpay UPI/card payments, delivery radius pricing & loyalty points",
+      "Store launch on Google Play & Apple App Store"
+    ],
+    "integrations": [
+      "Google Maps & Distance Matrix",
+      "Razorpay",
+      "WhatsApp Order Alerts",
+      "Dunzo / Porter API (optional)"
+    ],
+    "post_launch_support": "60 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud + Redis/WebSockets ~₹4,000/mo; Google Maps API ~₹2,000–₹6,000/mo; store fees",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_edtech_mobile",
+    "name": "Mobile Learning & Test-Series App",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios"
+    ],
+    "business_types": [
+      "edtech",
+      "startup",
+      "msme"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "FastAPI",
+      "PostgreSQL",
+      "DRM Video Player"
+    ],
+    "starting_price_inr": 260000,
+    "price_range_inr": "₹2,60,000 – ₹3,80,000",
+    "timeline_weeks": "8–10 weeks",
+    "min_weeks": 8,
+    "headline_value": "Reach Tier-2/3 learners with encrypted offline video downloads, mock tests, and seamless mobile course purchases.",
+    "deliverables": [
+      "Flutter iOS & Android student app with course library & batch feeds",
+      "Encrypted offline video & PDF download with screen-capture protection",
+      "Interactive MCQ test series with analytics, bookmarks & solutions",
+      "Web admin panel for content upload, doubt threads & batch access",
+      "Razorpay checkout & Play Store / App Store release"
+    ],
+    "integrations": [
+      "Razorpay",
+      "VdoCipher / Bunny.net DRM",
+      "Zoom / YouTube Live",
+      "Firebase Push"
+    ],
+    "post_launch_support": "45 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud server ~₹3,000/mo; DRM video hosting ~₹2,500–₹8,000/mo; store developer fees",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_healthcare_telemed",
+    "name": "Doctor Consultation & Clinic Appointment App",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios"
+    ],
+    "business_types": [
+      "healthcare",
+      "service_booking",
+      "startup"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "FastAPI",
+      "PostgreSQL",
+      "Agora / 100ms Video SDK"
+    ],
+    "starting_price_inr": 320000,
+    "price_range_inr": "₹3,20,000 – ₹4,60,000",
+    "timeline_weeks": "10–12 weeks",
+    "min_weeks": 10,
+    "headline_value": "Enable seamless HD tele-consultations, digital Rx generation, and automated follow-up bookings across clinics.",
+    "deliverables": [
+      "Patient & Doctor mobile apps (iOS + Android) with slot scheduling",
+      "Encrypted HD video/audio consultation room & in-call chat",
+      "Digital prescription (Rx) PDF generator & encrypted report vault",
+      "Clinic admin web portal for doctor rosters, payouts & patient records",
+      "Razorpay consultation payments & Play Store / App Store launch"
+    ],
+    "integrations": [
+      "Agora / 100ms Video SDK",
+      "Razorpay",
+      "WhatsApp Reminders",
+      "AWS S3 Encrypted Storage"
+    ],
+    "post_launch_support": "60 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Encrypted cloud + DB ~₹4,000/mo; video minutes ~₹0.15–₹0.30/min; store fees",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_field_sales_crm",
+    "name": "Field Workforce & Attendance Tracking App with GPS",
+    "vertical": "App Development",
+    "platform_tags": [
+      "android",
+      "website"
+    ],
+    "business_types": [
+      "b2b",
+      "msme"
+    ],
+    "tech_stack": [
+      "Android Kotlin",
+      "Room DB (Offline Sync)",
+      "Node.js",
+      "React Web Dashboard"
+    ],
+    "starting_price_inr": 190000,
+    "price_range_inr": "₹1,90,000 – ₹2,80,000",
+    "timeline_weeks": "6–8 weeks",
+    "min_weeks": 6,
+    "headline_value": "Eliminate manual reporting and verify field visits with geofenced attendance, offline order capture, and live route logs.",
+    "deliverables": [
+      "Native Android app with selfie + GPS geofenced check-in/check-out",
+      "Offline-first visit logs, expense claims & distributor order forms",
+      "Manager web dashboard with live map view & CSV/Excel reports",
+      "Automated daily summary alerts & beat-plan compliance tracking",
+      "Enterprise APK distribution or private Play Store deployment"
+    ],
+    "integrations": [
+      "Google Maps & Geofencing",
+      "Room Offline Sync",
+      "Tally / ERP Export",
+      "Firebase FCM"
+    ],
+    "post_launch_support": "45 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Cloud server + DB ~₹2,500/mo; Google Maps API ~₹1,500/mo; Play Console $25 one-time",
+    "value_score": 9,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_ondemand_marketplace",
+    "name": "Multi-Vendor On-Demand Services Marketplace",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios",
+      "website"
+    ],
+    "business_types": [
+      "marketplace",
+      "service_booking",
+      "startup"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "FastAPI / Node.js",
+      "PostgreSQL",
+      "Razorpay Route"
+    ],
+    "starting_price_inr": 550000,
+    "price_range_inr": "₹5,50,000 – ₹8,00,000",
+    "timeline_weeks": "14–16 weeks",
+    "min_weeks": 14,
+    "headline_value": "Launch a scalable Urban-Company-style marketplace with separate Customer, Partner, and Admin apps plus split payouts.",
+    "deliverables": [
+      "Customer app (iOS & Android) for service discovery, booking & ratings",
+      "Service Partner app with KYC onboarding, job alerts & wallet ledger",
+      "Super-Admin web console for commissions, zones, disputes & payouts",
+      "Automated commission split & vendor settlement via Razorpay Route",
+      "Production cloud architecture & Play Store / App Store launches"
+    ],
+    "integrations": [
+      "Razorpay Route (Split Payments)",
+      "Google Maps",
+      "KYC / Aadhaar Verification API",
+      "WhatsApp & FCM"
+    ],
+    "post_launch_support": "60 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Scalable cloud cluster ~₹8,000–₹15,000/mo; KYC & Maps APIs usage-based; store fees",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "app_fintech_wealth",
+    "name": "Compliant Fintech / Micro-Savings Mobile App",
+    "vertical": "App Development",
+    "platform_tags": [
+      "cross_platform",
+      "android",
+      "ios"
+    ],
+    "business_types": [
+      "fintech",
+      "startup"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "FastAPI",
+      "PostgreSQL",
+      "Biometric & KYC APIs"
+    ],
+    "starting_price_inr": 650000,
+    "price_range_inr": "₹6,50,000 – ₹9,50,000",
+    "timeline_weeks": "16–20 weeks",
+    "min_weeks": 16,
+    "headline_value": "Build an RBI/CERT-In-aligned fintech app featuring biometric security, PAN/CKYC onboarding, and UPI Autopay.",
+    "deliverables": [
+      "Hardened Flutter iOS & Android app with biometric lock & SSL pinning",
+      "Digital onboarding flow with PAN, Aadhaar eKYC & bank penny-drop",
+      "UPI Autopay / e-Mandate micro-savings & portfolio tracking screens",
+      "Compliance audit-log backend, RBAC admin console & encrypted DB",
+      "Security VAPT remediation support & Play Store / App Store release"
+    ],
+    "integrations": [
+      "Setu / Karza / Digio KYC",
+      "Razorpay / Cashfree UPI Autopay",
+      "Account Aggregator (AA) Ready",
+      "AWS KMS Encryption"
+    ],
+    "post_launch_support": "60 days free support; optional dedicated security & compliance AMC",
+    "recurring_third_party_costs": "AWS/GCP secure VPC ~₹12,000–₹25,000/mo; KYC APIs ~₹15–₹35/user; annual VAPT audit",
+    "value_score": 8,
+    "cta_action": "Book Free Architecture Call"
+  },
+  {
+    "package_id": "combo_web_plus_app",
+    "name": "Complete Digital Launch Bundle: Brand Website + Android/iOS App",
+    "vertical": "Website + App Bundle",
+    "platform_tags": [
+      "web_and_app",
+      "website",
+      "cross_platform",
+      "android",
+      "ios"
+    ],
+    "business_types": [
+      "startup",
+      "msme",
+      "d2c",
+      "ecommerce",
+      "service_booking"
+    ],
+    "tech_stack": [
+      "Next.js",
+      "Flutter",
+      "Node.js / FastAPI",
+      "PostgreSQL"
+    ],
+    "starting_price_inr": 290000,
+    "price_range_inr": "₹2,90,000 – ₹4,20,000",
+    "timeline_weeks": "8–10 weeks",
+    "min_weeks": 8,
+    "headline_value": "Launch your SEO-ready brand website and cross-platform mobile apps together on one unified backend—saving ~25%.",
+    "deliverables": [
+      "SEO-optimized Next.js brand website + web user/customer portal",
+      "Flutter iOS & Android mobile app sharing real-time data & auth",
+      "Unified Node.js/FastAPI backend, PostgreSQL DB & admin panel",
+      "Razorpay UPI/card payments, WhatsApp alerts & push notifications",
+      "Full web hosting setup + Google Play Store & Apple App Store release"
+    ],
+    "integrations": [
+      "Razorpay",
+      "WhatsApp Business API",
+      "Firebase Push",
+      "Google Analytics 4"
+    ],
+    "post_launch_support": "60 days free support; optional AMC at ~15%/year",
+    "recurring_third_party_costs": "Unified cloud hosting + DB ~₹3,000/mo; Play Console $25 one-time; Apple Developer $99/yr",
+    "value_score": 10,
+    "cta_action": "Book Free Architecture Call"
+  }
+]
