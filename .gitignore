@@ -2,5 +2,6 @@
 .venv/
 __pycache__/
 *.pyc
+.cache/
 leads.json
 .DS_Store
