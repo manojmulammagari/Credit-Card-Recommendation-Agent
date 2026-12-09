@@ -132,7 +132,7 @@
       background: var(--crimson-soft);
     }
 
-    /* 5-Step Discovery Progress Strip */
+    /* 6-Pill Discovery Progress Strip */
     .progress-strip {
       display: flex;
       align-items: center;
@@ -231,7 +231,7 @@
       max-width: min(88%, 730px);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .msg-row.user .msg-col {
@@ -280,18 +280,39 @@
       margin-bottom: 4px;
     }
 
-    .latency-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      align-self: flex-start;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-warm);
+    /* Inline Suggestion Chips Inside Assistant Bubble */
+    .inline-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-warm);
+    }
+
+    .inline-chip-btn {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border: 1px solid var(--gold-border);
       border-radius: 999px;
-      padding: 2px 9px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .inline-chip-btn:hover:not(:disabled) {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: #78350F;
+      transform: translateY(-1px);
+    }
+
+    .inline-chip-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     /* Package Recommendation Cards */
@@ -299,7 +320,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .pkg-card {
@@ -446,8 +467,13 @@
       transition: background-color 0.15s ease;
     }
 
-    .cta-btn:hover {
+    .cta-btn:hover:not(:disabled) {
       background: var(--crimson-dark);
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     /* Typing Indicator */
@@ -475,7 +501,7 @@
       40% { opacity: 1; transform: scale(1.1); }
     }
 
-    /* Bottom Composer Area */
+    /* Clean Minimal Bottom Composer */
     .composer-dock {
       position: sticky;
       bottom: 0;
@@ -484,48 +510,10 @@
       padding: 10px 0 16px;
     }
 
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
-    .chip-btn {
-      background: var(--bg-surface);
-      color: var(--text-main);
-      border: 1px solid var(--border-warm);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 0.77rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:hover:not(:disabled) {
-      border-color: var(--crimson);
-      color: var(--crimson);
-      background: var(--crimson-soft);
-    }
-
-    .chip-btn.sample-chip {
-      background: var(--gold-bg);
-      border-color: var(--gold-border);
-      color: #92400E;
-    }
-
-    .chip-btn.sample-chip:hover:not(:disabled) {
-      background: #FDE68A;
-      border-color: var(--gold);
-      color: #78350F;
-    }
-
     .input-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--bg-surface);
       border: 1.5px solid var(--border-warm);
       border-radius: 16px;
@@ -554,6 +542,26 @@
       color: #9A8D86;
     }
 
+    .sample-pill-btn {
+      background: var(--gold-bg);
+      color: #92400E;
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sample-pill-btn:hover:not(:disabled) {
+      background: #FDE68A;
+      border-color: var(--gold);
+    }
+
     .send-btn {
       background: var(--crimson);
       color: #FFFFFF;
@@ -573,7 +581,7 @@
     }
 
     .send-btn:disabled,
-    .chip-btn:disabled {
+    .sample-pill-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
@@ -722,6 +730,10 @@
       .brand-sub {
         font-size: 0.72rem;
       }
+      .sample-pill-btn {
+        padding: 7px 9px;
+        font-size: 0.72rem;
+      }
     }
   </style>
 </head>
@@ -747,16 +759,15 @@
         </div>
       </div>
 
-      <!-- 5-Step Discovery Progress Strip -->
+      <!-- 6-Pill Discovery Progress Strip -->
       <div class="progress-strip" id="progressStrip" aria-label="Discovery Progress"></div>
     </header>
 
     <!-- Conversational Chat Stream -->
     <main class="chat-main" id="chatContainer"></main>
 
-    <!-- Quick Chips & Input Dock -->
+    <!-- Clean Minimal Bottom Composer -->
     <footer class="composer-dock">
-      <div class="chips-row" id="chipsRow"></div>
       <form class="input-bar" id="chatForm">
         <input
           type="text"
@@ -766,6 +777,9 @@
           maxlength="1000"
           required
         />
+        <button type="button" class="sample-pill-btn" id="samplePromptBtn" title="Insert a sample project prompt">
+          ✨ Sample Prompt
+        </button>
         <button type="submit" class="send-btn" id="sendBtn">Send</button>
       </form>
     </footer>
@@ -790,6 +804,7 @@
         <button type="button" class="close-btn" id="closeCallbackBtn" aria-label="Close">&times;</button>
       </div>
       <form id="callbackForm">
+        <input type="hidden" id="cbPackageId" />
         <div class="form-group">
           <label for="cbPackage">Selected Package</label>
           <input type="text" id="cbPackage" readonly />
@@ -802,7 +817,11 @@
           <label for="cbPhone">WhatsApp / Phone Number</label>
           <input type="tel" id="cbPhone" placeholder="e.g., +91 98765 43210" required />
         </div>
-        <button type="submit" class="cta-btn">Confirm Free Architecture Call</button>
+        <div class="form-group">
+          <label for="cbNotes">Project Notes / Figma Link (Optional)</label>
+          <input type="text" id="cbNotes" placeholder="e.g., D2C store + Android app, Figma ready" />
+        </div>
+        <button type="submit" class="cta-btn" id="cbSubmitBtn">Confirm Free Architecture Call</button>
       </form>
       <div id="callbackConfirm" class="confirm-box" style="display: none; margin-top: 12px;"></div>
     </div>
@@ -814,12 +833,12 @@
       : "http://127.0.0.1:8000";
 
     const OPENING_MESSAGE =
-      "Hi! I'm your MaroPaisa Website & App Advisor. Tell me what you're planning to build—a business website, an e-commerce store, or an Android/iOS mobile app—and I'll recommend the best package, tech stack, and ₹ estimate.";
+      "Hi! I'm your MaroPaisa Website & App Advisor. What are you planning to build first—a business website, an e-commerce store, a mobile app (Android/iOS), or both?";
 
     const INITIAL_CHIPS = [
       "Business Website",
-      "Android + iOS App",
       "E-Commerce Store",
+      "Android + iOS App",
       "Website + Mobile App",
     ];
 
@@ -830,6 +849,7 @@
       { key: "platform", label: "Platform" },
       { key: "business_type", label: "Business" },
       { key: "core_features", label: "Features" },
+      { key: "readiness_state", label: "Readiness" },
       { key: "budget_inr", label: "Budget" },
       { key: "timeline_weeks", label: "Timeline" },
     ];
@@ -841,21 +861,21 @@
 
     let chatHistory = [];
     let collectedSlots = {};
-    let currentChips = [...INITIAL_CHIPS];
     let isLoading = false;
 
     const chatContainer = document.getElementById("chatContainer");
     const progressStrip = document.getElementById("progressStrip");
-    const chipsRow = document.getElementById("chipsRow");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
     const sendBtn = document.getElementById("sendBtn");
+    const samplePromptBtn = document.getElementById("samplePromptBtn");
 
     const rankingModal = document.getElementById("rankingModal");
     const rankingModalBody = document.getElementById("rankingModalBody");
     const callbackModal = document.getElementById("callbackModal");
     const callbackForm = document.getElementById("callbackForm");
     const callbackConfirm = document.getElementById("callbackConfirm");
+    const cbSubmitBtn = document.getElementById("cbSubmitBtn");
 
     /** Escape untrusted strings before inserting into HTML. */
     function escapeHtml(value) {
@@ -897,7 +917,7 @@
       return htmlParts.join("") || `<p>${escaped}</p>`;
     }
 
-    /** Format captured slot values neatly for the 5-step progress strip. */
+    /** Format captured slot values neatly for the 6-pill progress strip. */
     function formatSlotValue(key, value) {
       if (value === null || value === undefined || value === "") return "";
       if (key === "budget_inr" && typeof value === "number") {
@@ -909,7 +929,7 @@
       return String(value);
     }
 
-    /** Render the 5-step discovery slot strip. */
+    /** Render the 6-pill discovery slot strip. */
     function renderProgressStrip() {
       progressStrip.innerHTML = DISCOVERY_STEPS.map((step) => {
         const rawVal = collectedSlots[step.key];
@@ -927,30 +947,9 @@
       }).join("");
     }
 
-    /** Render clickable quick-reply chips + gold "Try a sample answer" pill. */
-    function renderChips() {
-      const chipButtons = (currentChips || []).map(
-        (chip) =>
-          `<button type="button" class="chip-btn" ${isLoading ? "disabled" : ""} data-chip="${escapeHtml(chip)}">${escapeHtml(chip)}</button>`
-      );
-      chipButtons.push(
-        `<button type="button" class="chip-btn sample-chip" id="sampleAnswerBtn" ${isLoading ? "disabled" : ""}>✨ Try a sample answer</button>`
-      );
-      chipsRow.innerHTML = chipButtons.join("");
-
-      chipsRow.querySelectorAll("[data-chip]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          sendMessage(btn.getAttribute("data-chip"));
-        });
-      });
-
-      const sampleBtn = document.getElementById("sampleAnswerBtn");
-      if (sampleBtn) {
-        sampleBtn.addEventListener("click", () => {
-          chatInput.value = SAMPLE_PROMPT;
-          chatInput.focus();
-        });
-      }
+    /** Disable or clear older inline chips once the conversation moves forward. */
+    function retirePreviousInlineChips() {
+      chatContainer.querySelectorAll(".inline-chips").forEach((el) => el.remove());
     }
 
     /** Build HTML for recommended service package cards. */
@@ -958,6 +957,7 @@
       if (!Array.isArray(packages) || packages.length === 0) return "";
       const cardsHtml = packages
         .map((pkg) => {
+          const pkgId = escapeHtml(pkg.package_id || "");
           const name = escapeHtml(pkg.name || "Service Package");
           const vertical = escapeHtml(pkg.vertical || "Package");
           const matchScore = pkg.match_score !== undefined ? `${escapeHtml(pkg.match_score)}% Match` : "";
@@ -998,7 +998,7 @@
                 <ul>${deliverablesHtml}</ul>
                 ${support ? `<p class="pkg-support"><strong>Support:</strong> ${support}</p>` : ""}
               </details>
-              <button type="button" class="cta-btn" data-book-pkg="${name}">${ctaText}</button>
+              <button type="button" class="cta-btn" data-book-id="${pkgId}" data-book-pkg="${name}">${ctaText}</button>
             </article>`;
         })
         .join("");
@@ -1006,7 +1006,7 @@
       return `<div class="pkg-grid">${cardsHtml}</div>`;
     }
 
-    /** Append a user or assistant message bubble to the chat stream. */
+    /** Append a user or assistant message bubble (with optional inline quick_chips). */
     function appendMessage(role, text, options = {}) {
       const row = document.createElement("div");
       row.className = `msg-row ${role}`;
@@ -1025,6 +1025,26 @@
       bubble.className = "bubble";
       bubble.innerHTML =
         role === "user" ? `<p>${escapeHtml(text)}</p>` : formatSafeMarkdown(text);
+
+      const chips = Array.isArray(options.chips) ? options.chips : [];
+      if (role === "assistant" && chips.length > 0) {
+        const chipsWrap = document.createElement("div");
+        chipsWrap.className = "inline-chips";
+        chipsWrap.innerHTML = chips
+          .map(
+            (chip) =>
+              `<button type="button" class="inline-chip-btn" data-inline-chip="${escapeHtml(chip)}">${escapeHtml(chip)}</button>`
+          )
+          .join("");
+        bubble.appendChild(chipsWrap);
+
+        chipsWrap.querySelectorAll("[data-inline-chip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sendMessage(btn.getAttribute("data-inline-chip"));
+          });
+        });
+      }
+
       col.appendChild(bubble);
 
       if (role === "assistant" && options.packages && options.packages.length > 0) {
@@ -1034,16 +1054,12 @@
 
         col.querySelectorAll("[data-book-pkg]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            openCallbackModal(btn.getAttribute("data-book-pkg"));
+            openCallbackModal(
+              btn.getAttribute("data-book-pkg"),
+              btn.getAttribute("data-book-id")
+            );
           });
         });
-      }
-
-      if (role === "assistant" && typeof options.latencyMs === "number") {
-        const pill = document.createElement("div");
-        pill.className = "latency-pill";
-        pill.textContent = `⚡ ${options.latencyMs} ms`;
-        col.appendChild(pill);
       }
 
       row.appendChild(col);
@@ -1081,8 +1097,9 @@
 
       isLoading = true;
       sendBtn.disabled = true;
+      samplePromptBtn.disabled = true;
       chatInput.value = "";
-      renderChips();
+      retirePreviousInlineChips();
 
       appendMessage("user", text);
       showTypingIndicator();
@@ -1103,18 +1120,22 @@
           throw new Error(data.detail || `Server error (${response.status})`);
         }
 
+        if (typeof data.latency_ms === "number") {
+          console.debug(`[MaroPaisa /chat] mode=${data.mode || "consultant"} latency=${data.latency_ms}ms`);
+        }
+
         removeTypingIndicator();
 
         const reply = data.reply || "Here are the closest options for your build.";
         collectedSlots = data.collected_slots || collectedSlots;
-        currentChips = Array.isArray(data.quick_chips) ? data.quick_chips : [];
+        const chips = Array.isArray(data.quick_chips) ? data.quick_chips : [];
         chatHistory.push({ role: "user", content: text });
         chatHistory.push({ role: "assistant", content: reply });
 
         renderProgressStrip();
         appendMessage("assistant", reply, {
           packages: data.recommended_packages || [],
-          latencyMs: data.latency_ms,
+          chips,
         });
       } catch (err) {
         removeTypingIndicator();
@@ -1125,20 +1146,18 @@
       } finally {
         isLoading = false;
         sendBtn.disabled = false;
-        renderChips();
+        samplePromptBtn.disabled = false;
         chatInput.focus();
       }
     }
 
-    /** Reset chat session back to initial opening state. */
+    /** Reset chat session back to initial opening state with inline platform chips. */
     function resetChat() {
       chatHistory = [];
       collectedSlots = {};
-      currentChips = [...INITIAL_CHIPS];
       chatContainer.innerHTML = "";
       renderProgressStrip();
-      renderChips();
-      appendMessage("assistant", OPENING_MESSAGE);
+      appendMessage("assistant", OPENING_MESSAGE, { chips: INITIAL_CHIPS });
       chatInput.focus();
     }
 
@@ -1153,8 +1172,8 @@
         const stages = data.stages || [];
 
         const weightLabels = {
+          hybrid_rag_relevance: "Hybrid RAG Relevance (Dense + BM25 + RRF)",
           platform_fit: "Platform Fit",
-          domain_and_feature_fit: "Domain & Feature Fit",
           budget_fit: "Budget Fit",
           timeline_and_value: "Timeline & Value",
         };
@@ -1195,12 +1214,16 @@
     }
 
     /** Open Book Free Architecture Call modal pre-filled with chosen package. */
-    function openCallbackModal(packageName) {
+    function openCallbackModal(packageName, packageId = "") {
+      document.getElementById("cbPackageId").value = packageId || "";
       document.getElementById("cbPackage").value = packageName || "Custom Architecture Call";
       document.getElementById("cbName").value = "";
       document.getElementById("cbPhone").value = "";
+      document.getElementById("cbNotes").value = "";
       callbackConfirm.style.display = "none";
       callbackForm.style.display = "block";
+      cbSubmitBtn.disabled = false;
+      cbSubmitBtn.textContent = "Confirm Free Architecture Call";
       callbackModal.classList.add("open");
       document.getElementById("cbName").focus();
     }
@@ -1209,6 +1232,11 @@
     chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
       sendMessage(chatInput.value);
+    });
+
+    samplePromptBtn.addEventListener("click", () => {
+      chatInput.value = SAMPLE_PROMPT;
+      chatInput.focus();
     });
 
     document.getElementById("newChatBtn").addEventListener("click", resetChat);
@@ -1222,19 +1250,44 @@
       });
     });
 
-    callbackForm.addEventListener("submit", (e) => {
+    callbackForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const pkgId = document.getElementById("cbPackageId").value.trim() || null;
       const pkg = document.getElementById("cbPackage").value.trim();
       const name = document.getElementById("cbName").value.trim();
       const phone = document.getElementById("cbPhone").value.trim();
+      const notes = document.getElementById("cbNotes").value.trim() || null;
       if (!name || !phone) return;
 
-      callbackForm.style.display = "none";
-      callbackConfirm.style.display = "block";
-      callbackConfirm.innerHTML =
-        `Thanks, ${escapeHtml(name)}! Your free architecture call for ` +
-        `<strong>${escapeHtml(pkg)}</strong> is confirmed. Our MaroPaisa solutions architect ` +
-        `will reach out on <strong>${escapeHtml(phone)}</strong> shortly.`;
+      cbSubmitBtn.disabled = true;
+      cbSubmitBtn.textContent = "Booking...";
+      try {
+        const res = await fetch(`${API_BASE}/lead`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            phone,
+            package_id: pkgId,
+            package_name: pkg,
+            notes,
+          }),
+        });
+        if (!res.ok) {
+          throw new Error(`Server error (${res.status})`);
+        }
+        callbackForm.style.display = "none";
+        callbackConfirm.style.display = "block";
+        callbackConfirm.innerHTML =
+          `Thanks, ${escapeHtml(name)}! Your free architecture call for ` +
+          `<strong>${escapeHtml(pkg)}</strong> is confirmed. Our MaroPaisa solutions architect ` +
+          `will reach out on <strong>${escapeHtml(phone)}</strong> shortly.`;
+      } catch (err) {
+        cbSubmitBtn.disabled = false;
+        cbSubmitBtn.textContent = "Confirm Free Architecture Call";
+        callbackConfirm.style.display = "block";
+        callbackConfirm.innerHTML = `Could not submit request (${escapeHtml(err.message)}). Please try again.`;
+      }
     });
 
     /* Initialize Page */
