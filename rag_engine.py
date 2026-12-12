@@ -14,6 +14,7 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 DATA_PATH: Path = Path(__file__).resolve().parent / "services_data.json"
+FAQ_PATH: Path = Path(__file__).resolve().parent / "agency_faq.json"
 
 RANKING_WEIGHTS: dict[str, float] = {
     "hybrid_rag_rrf": 0.40,
@@ -338,6 +339,38 @@ _HYBRID_RETRIEVER: HybridNeuralRetriever = HybridNeuralRetriever(
 )
 
 
+def _load_agency_faqs(path: Path = FAQ_PATH) -> list[dict]:
+    """Load agency FAQ knowledge base, returning an empty list if missing."""
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            return data if isinstance(data, list) else []
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return []
+
+
+AGENCY_FAQS: list[dict] = _load_agency_faqs()
+_FAQ_BM25: SparseBM25Scorer = SparseBM25Scorer(
+    [
+        f"{faq.get('topic', '')} {faq.get('question', '')} {faq.get('answer', '')}"
+        for faq in AGENCY_FAQS
+    ]
+)
+
+
+def search_agency_faq(query: str, top_k: int = 3) -> list[dict]:
+    """Return top matching agency FAQ entries using lightweight BM25 scoring."""
+    if not AGENCY_FAQS or not query or not query.strip():
+        return []
+    bounded_k = max(1, min(top_k, len(AGENCY_FAQS)))
+    scores = _FAQ_BM25.score_all(query)
+    ranked = sorted(
+        ((score, idx) for idx, score in enumerate(scores) if score > 0.0),
+        key=lambda pair: (-pair[0], pair[1]),
+    )
+    return [dict(AGENCY_FAQS[idx]) for _, idx in ranked[:bounded_k]]
+
+
 def _has_slot_value(collected_slots: dict, slot_name: str) -> bool:
     """Check whether a discovery slot has a non-empty value."""
     value = collected_slots.get(slot_name)
@@ -570,15 +603,40 @@ def retrieve_and_rank_packages(
     strict_candidates.sort(key=_sort_key, reverse=True)
     general_fallback_candidates.sort(key=_sort_key, reverse=True)
 
+    budget_stretch = False
     selected = strict_candidates[:bounded_k]
     if not selected:
         selected = general_fallback_candidates[:bounded_k]
+    if not selected:
+        budget_stretch = True
+        platform_pool = [
+            (idx, pkg)
+            for idx, pkg in enumerate(SERVICES_DATA)
+            if _score_platform(
+                {tag.lower() for tag in pkg.get("platform_tags", [])},
+                platform_mode,
+            )[1]
+        ]
+        fallback_pool = platform_pool if platform_pool else list(enumerate(SERVICES_DATA))
+        fallback_pool.sort(key=lambda pair: pair[1]["starting_price_inr"])
+        for idx, pkg in fallback_pool[:2]:
+            candidate = dict(pkg)
+            candidate["match_score"] = max(25, min(60, round(rag_signals_all[idx]["rrf_score"] * 50) + 25))
+            candidate["fit_reason"] = (
+                f"Lowest starting option for your platform at ₹{pkg['starting_price_inr']:,} "
+                f"(above ₹{max_budget_inr:,} target)"
+                if max_budget_inr is not None
+                else f"Lowest starting option at ₹{pkg['starting_price_inr']:,}"
+            )
+            candidate["rag_signals"] = rag_signals_all[idx]
+            selected.append(candidate)
 
     return {
         "matches": selected,
         "total_evaluated": len(SERVICES_DATA),
         "ranking_weights": RANKING_WEIGHTS,
         "retrieval_engine": _HYBRID_RETRIEVER.engine_name,
+        "budget_stretch": budget_stretch,
     }
 
 
@@ -636,3 +694,24 @@ if __name__ == "__main__":
             f"cos={sig['vector_cosine']} bm25={sig['bm25_score']} rrf={sig['rrf_score']} | "
             f"₹{match['starting_price_inr']:,}"
         )
+
+    faq_hits = search_agency_faq("do I own the source code and what are Play Store fees", top_k=3)
+    assert len(faq_hits) >= 2
+    faq_ids = [f["faq_id"] for f in faq_hits]
+    assert "source_code_ip_ownership" in faq_ids
+    assert "app_store_developer_fees" in faq_ids
+    print(f"Loaded {len(AGENCY_FAQS)} FAQs | FAQ hits: {faq_ids}")
+
+    low_budget_res = retrieve_and_rank_packages(
+        query="business website",
+        platform="website",
+        max_budget_inr=5000,
+        top_k=3,
+    )
+    assert low_budget_res["budget_stretch"] is True
+    assert len(low_budget_res["matches"]) == 2
+    print(
+        "Low-budget fallback (₹5,000): "
+        f"budget_stretch={low_budget_res['budget_stretch']} | "
+        f"matches={[m['package_id'] for m in low_budget_res['matches']]}"
+    )
