@@ -1,4 +1,4 @@
-"""FastAPI REST microservice wrapping LangGraph + ChatGroq and Hybrid Neural RAG."""
+"""Stateless FastAPI microservice exposing the MaroPaisa LangGraph agent and Hybrid RAG."""
 
 import json
 import logging
@@ -8,11 +8,11 @@ import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
@@ -28,34 +28,30 @@ from rag_engine import (
 load_dotenv()
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("maropaisa.api")
 
-GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "").strip()
 ROOT_DIR: Path = Path(__file__).resolve().parent
 INDEX_PATH: Path = ROOT_DIR / "index.html"
 LEADS_PATH: Path = ROOT_DIR / "leads.json"
 DEFAULT_PORT: int = 8000
 MS_PER_SECOND: int = 1000
+MAX_HISTORY_TURNS: int = 10
 
 _LEADS_LOCK = threading.Lock()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Log startup readiness and local UI/API docs URLs."""
-    logger.info(
-        "MaroPaisa Web & App Concierge starting: %d packages loaded | GROQ_API_KEY=%s",
-        len(SERVICES_DATA),
-        bool(GROQ_API_KEY),
-    )
+    """Log startup readiness, loaded package count, and local UI/docs URLs."""
+    logger.info("Loaded %d service packages into Hybrid RAG catalog.", len(SERVICES_DATA))
     logger.info("Local UI ready at http://localhost:8000  |  API Docs at http://localhost:8000/docs")
     yield
-    logger.info("MaroPaisa Web & App Concierge shut down cleanly.")
+    logger.info("MaroPaisa Web & App Concierge API shut down cleanly.")
 
 
 app = FastAPI(
     title="MaroPaisa Web & App Development Concierge API",
-    version="2.0.0",
+    version="2.1.0",
     lifespan=lifespan,
 )
 
@@ -74,77 +70,66 @@ class ChatMessage(BaseModel):
     content: str
 
 
-class ClientSlots(BaseModel):
-    """Structured discovery slots collected across the conversation."""
-
-    platform: Optional[str] = None
-    business_type: Optional[str] = None
-    core_features: Optional[str] = None
-    readiness_state: Optional[str] = None
-    budget_inr: Optional[int] = Field(default=None, ge=0)
-    timeline_weeks: Optional[int] = Field(default=None, ge=1)
-
-
 class ChatRequest(BaseModel):
-    """Request payload for POST /chat."""
+    """Stateless request payload for POST /chat."""
 
-    message: str = Field(..., min_length=1, max_length=1000)
+    message: str = Field(..., min_length=1, max_length=1200)
     chat_history: list[ChatMessage] = Field(default_factory=list)
-    collected_slots: ClientSlots = Field(default_factory=ClientSlots)
+    collected_slots: dict[str, Any] = Field(default_factory=dict)
 
 
 class ChatResponse(BaseModel):
-    """Response payload for POST /chat."""
+    """Structured response payload for POST /chat."""
 
     reply: str
     recommended_packages: list[dict] = Field(default_factory=list)
-    collected_slots: dict
+    collected_slots: dict[str, Any] = Field(default_factory=dict)
     next_question: Optional[dict] = None
     quick_chips: list[str] = Field(default_factory=list)
+    tools_used: list[str] = Field(default_factory=list)
     graph_trace: list[str] = Field(default_factory=list)
-    intent: str = "discovery_answer"
+    intent: str = "conversational_agent"
     latency_ms: int
 
 
 class LeadRequest(BaseModel):
-    """Client architecture call inquiry payload for POST /lead."""
+    """Client architecture call booking payload for POST /lead."""
 
     name: str = Field(..., min_length=1, max_length=120)
     phone: str = Field(..., min_length=7, max_length=25)
     package_id: Optional[str] = None
     package_name: Optional[str] = None
-    notes: Optional[str] = None
+    notes: Optional[str] = Field(default=None, max_length=500)
 
 
 @app.get("/")
 def root():
-    """Serve index.html if present in root directory, otherwise return API status JSON."""
+    """Serve index.html if present alongside api.py, otherwise return API status JSON."""
     if INDEX_PATH.is_file():
         return FileResponse(INDEX_PATH)
-    return JSONResponse(
-        {"message": "MaroPaisa Web & App Concierge API is running. Visit /docs for endpoints."}
-    )
+    return JSONResponse({"status": "ok", "docs": "/docs"})
 
 
 @app.get("/health")
-def health() -> dict:
-    """Return service readiness, agent framework, RAG engine, and package count."""
+def health() -> dict[str, Any]:
+    """Return service readiness, agent framework, RAG engine, and config status."""
     return {
         "status": "ok",
         "service": "maropaisa-web-app-concierge",
-        "agent_framework": "LangGraph + ChatGroq",
+        "agent_framework": "LangGraph Tool-Calling + ChatGroq",
         "rag_engine": "FastEmbed (BAAI/bge-small-en-v1.5) + BM25 RRF",
         "packages_loaded": len(SERVICES_DATA),
+        "groq_configured": bool(os.getenv("GROQ_API_KEY", "").strip()),
     }
 
 
 @app.get("/questionnaire")
-def get_questionnaire() -> dict:
-    """Return the 5-stage adaptive discovery tree, ranking weights, and architecture."""
+def get_questionnaire() -> dict[str, Any]:
+    """Return discovery stages, ranking weights, and architecture description."""
     return {
         "stages": QUESTIONNAIRE_FLOW,
         "ranking_weights": RANKING_WEIGHTS,
-        "architecture": "5-Node LangGraph StateGraph + Neural Hybrid RRF",
+        "architecture": "LangGraph Tool-Calling Agent + FastEmbed/BM25 RRF",
     }
 
 
@@ -152,7 +137,7 @@ def get_questionnaire() -> dict:
 def get_packages(
     vertical: Optional[str] = Query(default=None),
     max_budget_inr: Optional[int] = Query(default=None, ge=0),
-) -> dict:
+) -> dict[str, Any]:
     """List packages optionally filtered by vertical and maximum starting budget in INR."""
     items = list_all_packages(vertical=vertical)
     if max_budget_inr is not None:
@@ -164,75 +149,86 @@ def get_packages(
 
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(req: ChatRequest) -> ChatResponse:
-    """Run one LangGraph concierge turn inside FastAPI's worker threadpool."""
-    start = time.perf_counter()
-    if not GROQ_API_KEY:
-        first_q = QUESTIONNAIRE_FLOW[0]
+def chat(req: ChatRequest, response: Response) -> ChatResponse:
+    """Execute one LangGraph tool-calling turn in FastAPI's worker threadpool."""
+    if not os.getenv("GROQ_API_KEY", "").strip():
+        response.headers["X-Response-Time-Ms"] = "0"
         return ChatResponse(
             reply=(
-                "GROQ_API_KEY is not configured. Please add `GROQ_API_KEY=your_groq_api_key_here` "
-                "to your `.env` file and restart the server."
+                "GROQ_API_KEY is not configured yet. Please add it to your "
+                "environment variables or .env file."
             ),
-            recommended_packages=[],
-            collected_slots=req.collected_slots.model_dump(exclude_none=True),
-            next_question=first_q,
-            quick_chips=list(first_q.get("quick_chips", [])),
-            graph_trace=[],
-            intent="discovery_answer",
-            latency_ms=int((time.perf_counter() - start) * MS_PER_SECOND),
+            latency_ms=0,
         )
 
+    start = time.perf_counter()
     try:
         result = run_agent_turn(
-            user_message=req.message,
-            chat_history=[m.model_dump() for m in req.chat_history],
-            collected_slots=req.collected_slots.model_dump(),
+            user_message=req.message.strip(),
+            chat_history=[m.model_dump() for m in req.chat_history[-MAX_HISTORY_TURNS:]],
+            collected_slots=req.collected_slots,
         )
         latency_ms = int((time.perf_counter() - start) * MS_PER_SECOND)
+        response.headers["X-Response-Time-Ms"] = str(latency_ms)
         return ChatResponse(
             reply=result["reply"],
-            recommended_packages=result["recommended_packages"],
-            collected_slots=result["collected_slots"],
-            next_question=result["next_question"],
-            quick_chips=result["quick_chips"],
-            graph_trace=result["graph_trace"],
-            intent=result["intent"],
+            recommended_packages=result.get("recommended_packages", []),
+            collected_slots=result.get("collected_slots", {}),
+            next_question=result.get("next_question"),
+            quick_chips=result.get("quick_chips", []),
+            tools_used=result.get("tools_used", []),
+            graph_trace=result.get("graph_trace", []),
+            intent=result.get("intent", "conversational_agent"),
             latency_ms=latency_ms,
         )
     except Exception as exc:
-        logger.exception("Unhandled error in /chat endpoint")
-        raise HTTPException(status_code=500, detail=f"Concierge error: {str(exc)}") from exc
+        latency_ms = int((time.perf_counter() - start) * MS_PER_SECOND)
+        response.headers["X-Response-Time-Ms"] = str(latency_ms)
+        logger.exception("Error in /chat endpoint: %s", exc)
+        return ChatResponse(
+            reply=(
+                "Sorry, I ran into a temporary issue while processing your request. "
+                "Please try again in a moment."
+            ),
+            collected_slots=req.collected_slots,
+            latency_ms=latency_ms,
+        )
 
 
 @app.post("/lead")
-def create_lead(request: LeadRequest) -> dict:
-    """Append a timestamped architecture call inquiry to leads.json."""
-    entry = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+def create_lead(request: LeadRequest) -> dict[str, str]:
+    """Log captured lead to stdout for cloud log streams and persist to leads.json."""
+    lead_record: dict[str, Optional[str]] = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "name": request.name.strip(),
         "phone": request.phone.strip(),
         "package_id": request.package_id,
         "package_name": request.package_name,
         "notes": request.notes,
     }
+    logger.info("LEAD_CAPTURED %s", json.dumps(lead_record, ensure_ascii=False))
+
     with _LEADS_LOCK:
-        leads: list[dict] = []
-        if LEADS_PATH.is_file():
-            try:
+        try:
+            leads: list[dict] = []
+            if LEADS_PATH.is_file():
                 loaded = json.loads(LEADS_PATH.read_text(encoding="utf-8"))
                 if isinstance(loaded, list):
                     leads = loaded
-            except (json.JSONDecodeError, OSError):
-                leads = []
-        leads.append(entry)
-        LEADS_PATH.write_text(
-            json.dumps(leads, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+            leads.append(lead_record)
+            LEADS_PATH.write_text(
+                json.dumps(leads, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            logger.warning("Could not persist lead to leads.json: %s", exc)
+
     return {
         "status": "booked",
-        "message": "Architecture call request received!",
+        "message": (
+            "Architecture call request received! Our MaroPaisa solutions architect "
+            "will reach out shortly."
+        ),
     }
 
 
