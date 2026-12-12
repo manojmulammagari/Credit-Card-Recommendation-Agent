@@ -1,0 +1,86 @@
+[
+  {
+    "faq_id": "source_code_ip_ownership",
+    "topic": "ownership",
+    "question": "Do I own 100% of the source code and intellectual property?",
+    "answer": "Yes, 100% of the source code, Git repository, and intellectual property are transferred to you upon completion of the final milestone payment. There is no proprietary lock-in or hidden licensing fee."
+  },
+  {
+    "faq_id": "payment_milestones_gst",
+    "topic": "pricing",
+    "question": "What are the payment milestones and is GST applicable?",
+    "answer": "Projects typically follow a 40/40/20 schedule: 40% at kickoff, 40% at staging/UAT approval, and 20% before production launch. All quoted package prices are exclusive of 18% GST."
+  },
+  {
+    "faq_id": "app_store_developer_fees",
+    "topic": "stores",
+    "question": "Are Google Play Store and Apple App Store developer fees included?",
+    "answer": "Store accounts are paid directly by you so you retain full ownership: Google Play Console costs a one-time $25 fee, and the Apple Developer Program costs $99/year. We handle the complete build submission and store review setup."
+  },
+  {
+    "faq_id": "warranty_and_amc",
+    "topic": "support",
+    "question": "What post-launch warranty and AMC support do you offer?",
+    "answer": "Every package includes a 15 to 60-day free bug-fix warranty after launch depending on the project tier. Afterward, optional Annual Maintenance Contracts (AMC) are available at ~15%/year of project cost or on a monthly retainer."
+  },
+  {
+    "faq_id": "tight_timeline_phased_mvp",
+    "topic": "timeline",
+    "question": "Can you build both a Website and Mobile App in 2 weeks?",
+    "answer": "A full custom Website + Mobile App usually takes 6–10 weeks. For tight 2-week deadlines, we recommend a Phased MVP approach: launch a Web MVP or Shopify store in Phase 1 (2–3 weeks) and roll out the Mobile App in Phase 2."
+  },
+  {
+    "faq_id": "shopify_vs_nextjs_headless",
+    "topic": "tech_stack",
+    "question": "Should I choose Shopify or a custom Next.js Headless e-commerce store?",
+    "answer": "Shopify is ideal for fast D2C launches with lower upfront cost and built-in inventory tools. Custom Next.js Headless gives you full UX control, faster Core Web Vitals, custom checkout logic, and zero platform lock-in."
+  },
+  {
+    "faq_id": "flutter_vs_react_native_vs_kotlin",
+    "topic": "tech_stack",
+    "question": "What are the trade-offs between Flutter, React Native, and Native Kotlin?",
+    "answer": "Flutter and React Native use a single codebase for both Android and iOS, cutting development cost by ~35–40% and speeding up launch. Native Kotlin is best when you need maximum Android-specific hardware performance or deep OS integrations."
+  },
+  {
+    "faq_id": "recurring_cloud_hosting_costs",
+    "topic": "pricing",
+    "question": "What are the recurring third-party and cloud hosting costs after launch?",
+    "answer": "Expect ~₹1,500–₹3,500/month for cloud hosting (AWS, Vercel, or Render as traffic scales), ~₹1,000/year for your custom domain, and ~2% per transaction for Razorpay payments. Free tiers may apply for low-traffic MVPs."
+  },
+  {
+    "faq_id": "nda_and_confidentiality",
+    "topic": "process",
+    "question": "Do you sign an NDA before we share our Figma designs or business idea?",
+    "answer": "Yes, we sign a mutual Non-Disclosure Agreement (NDA) before you share proprietary Figma designs, existing APIs, or sensitive business logic. All client data and repositories remain strictly confidential."
+  },
+  {
+    "faq_id": "domain_ssl_deployment_ownership",
+    "topic": "ownership",
+    "question": "Whose accounts are the domain, SSL, and servers deployed under?",
+    "answer": "Everything is deployed directly on your own AWS, Vercel, Google Play, and App Store accounts with SSL encryption included. You hold full admin access from day one."
+  },
+  {
+    "faq_id": "ui_ux_design_revisions",
+    "topic": "process",
+    "question": "Are UI/UX designs and revisions included in the package?",
+    "answer": "Yes, interactive Figma prototypes are included in our custom build packages. You get 2 structured revision rounds to finalize layouts and branding before the development sprint begins."
+  },
+  {
+    "faq_id": "india_integrations_support",
+    "topic": "tech_stack",
+    "question": "Do you support Razorpay UPI, WhatsApp Business API, and Shiprocket?",
+    "answer": "Yes, Razorpay UPI checkout, WhatsApp Business API alerts, and Shiprocket shipping automation are natively supported across our e-commerce, booking, and mobile app packages."
+  },
+  {
+    "faq_id": "minimum_realistic_budget",
+    "topic": "pricing",
+    "question": "What is the minimum realistic budget to start a website or mobile app?",
+    "answer": "Entry-level business landing pages start at ₹18,000 + GST. Mobile MVPs start at ₹65,000 + GST for a Progressive Web App (PWA) or ₹1,10,000 + GST for a native Android application."
+  },
+  {
+    "faq_id": "scaling_post_launch_features",
+    "topic": "support",
+    "question": "Can we scale the product and add new features after launch?",
+    "answer": "Yes, our modular REST API, Next.js, and Flutter architectures are designed for clean extensibility. You can add new modules, integrations, or user roles anytime in dedicated Phase 2 sprints."
+  }
+]
