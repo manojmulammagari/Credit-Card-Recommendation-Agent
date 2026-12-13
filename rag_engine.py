@@ -102,9 +102,11 @@ SPECIALIZED_VERTICALS: set[str] = {
     "fintech",
     "marketplace",
 }
-_ISOLATED_GENERAL_TYPES: set[str] = {"d2c", "ecommerce", "msme", "saas", "startup"}
 _GENERAL_BUSINESS_TYPES: set[str] = {"startup", "msme", "b2b", "saas"}
 _COMMERCE_SIBLINGS: set[str] = {"d2c", "ecommerce"}
+_NON_WEBSITE_TAGS: set[str] = {"web_and_app", "android", "ios", "cross_platform"}
+_APP_CAPABLE_TAGS: set[str] = {"android", "ios", "cross_platform", "web_and_app"}
+_PENALIZED_FOR_CORPORATE: set[str] = {"ecommerce", "service_booking"}
 
 _PLATFORM_SYNONYMS: dict[str, str] = {
     "web": "website",
@@ -371,53 +373,6 @@ def search_agency_faq(query: str, top_k: int = 3) -> list[dict]:
     return [dict(AGENCY_FAQS[idx]) for _, idx in ranked[:bounded_k]]
 
 
-def _has_slot_value(collected_slots: dict, slot_name: str) -> bool:
-    """Check whether a discovery slot has a non-empty value."""
-    value = collected_slots.get(slot_name)
-    if value is None:
-        return False
-    if isinstance(value, str):
-        return value.strip() != ""
-    return True
-
-
-def _has_budget_slot(collected_slots: dict) -> bool:
-    """Check whether budget info is present via budget_and_timeline or budget_inr."""
-    return _has_slot_value(collected_slots, "budget_and_timeline") or _has_slot_value(
-        collected_slots, "budget_inr"
-    )
-
-
-def get_next_question(collected_slots: dict) -> Optional[dict]:
-    """Return the next unanswered discovery question, or None when ready to recommend."""
-    slots = collected_slots or {}
-
-    has_core_bundle = (
-        _has_slot_value(slots, "platform")
-        and _has_budget_slot(slots)
-        and (_has_slot_value(slots, "business_type") or _has_slot_value(slots, "core_features"))
-    )
-    if has_core_bundle:
-        timeline_requested = bool(slots.get("ask_timeline"))
-        has_timeline = _has_slot_value(slots, "budget_and_timeline") or _has_slot_value(
-            slots, "timeline_weeks"
-        )
-        if timeline_requested and not has_timeline:
-            return next(
-                (q for q in QUESTIONNAIRE_FLOW if q["slot"] == "budget_and_timeline"),
-                None,
-            )
-        return None
-
-    for question in QUESTIONNAIRE_FLOW:
-        slot_name = question["slot"]
-        if slot_name == "budget_and_timeline" and _has_budget_slot(slots):
-            continue
-        if not _has_slot_value(slots, slot_name):
-            return question
-    return None
-
-
 def _resolve_platform_mode(platform: Optional[str]) -> Optional[str]:
     """Normalize user platform input into a canonical platform mode."""
     if not platform or not platform.strip():
@@ -452,26 +407,32 @@ def _score_platform(pkg_tags: set[str], platform_mode: Optional[str]) -> tuple[f
         if "web_and_app" in pkg_tags:
             return 1.0, True
         if "cross_platform" in pkg_tags or "website" in pkg_tags:
-            return 0.55, True
+            return 0.50, True
         return 0.0, False
 
     if platform_mode in {"android", "ios", "cross_platform"}:
+        # Exclude website-only and PWA-only packages
+        if not (_APP_CAPABLE_TAGS & pkg_tags):
+            return 0.0, False
+        if "web_and_app" in pkg_tags:
+            return 0.55, True
         if platform_mode == "cross_platform" and "cross_platform" in pkg_tags:
             return 1.0, True
         if platform_mode in {"android", "ios"} and (
             platform_mode in pkg_tags or "cross_platform" in pkg_tags
         ):
             return 1.0, True
-        if "web_and_app" in pkg_tags:
-            return 0.55, True
         return 0.0, False
 
     if platform_mode in {"website", "pwa"}:
-        if "website" in pkg_tags or "pwa" in pkg_tags:
-            return 1.0, True
-        if "web_and_app" in pkg_tags:
-            return 0.50, True
-        return 0.0, False
+        # Exclude combo_web_plus_app and mobile/hybrid app packages for website-only queries
+        if _NON_WEBSITE_TAGS & pkg_tags:
+            return 0.0, False
+        if platform_mode == "pwa":
+            if "pwa" in pkg_tags:
+                return 1.0, True
+            return (0.60, True) if "website" in pkg_tags else (0.0, False)
+        return (1.0, True) if ("website" in pkg_tags or "pwa" in pkg_tags) else (0.0, False)
 
     return (1.0, True) if platform_mode in pkg_tags else (0.0, False)
 
@@ -482,13 +443,19 @@ def _score_domain(pkg_biz: set[str], normalized_biz: Optional[str]) -> tuple[flo
         return 0.5, True
 
     pkg_specialized = pkg_biz & SPECIALIZED_VERTICALS
-    if normalized_biz in _ISOLATED_GENERAL_TYPES and pkg_specialized:
-        return 0.0, False
-    if pkg_specialized and normalized_biz not in pkg_specialized:
+    is_booking_overlap = (
+        normalized_biz == "service_booking"
+        and "service_booking" in pkg_biz
+        and "marketplace" not in pkg_specialized
+    )
+    if pkg_specialized and normalized_biz not in pkg_specialized and not is_booking_overlap:
         return 0.0, False
 
     if normalized_biz in pkg_biz:
         return 1.0, True
+
+    if normalized_biz in {"fintech", "msme"} and (pkg_biz & _PENALIZED_FOR_CORPORATE):
+        return 0.25, True
 
     if normalized_biz in _COMMERCE_SIBLINGS and (pkg_biz & _COMMERCE_SIBLINGS):
         return 0.85, True
@@ -659,15 +626,6 @@ def list_all_packages(vertical: Optional[str] = None) -> list[dict]:
 
 
 if __name__ == "__main__":
-    next_q = get_next_question({})
-    assert next_q is not None and next_q["slot"] == "platform"
-    assert (
-        get_next_question(
-            {"platform": "website", "business_type": "d2c", "budget_and_timeline": "Under ₹50k"}
-        )
-        is None
-    )
-
     t_search0 = time.perf_counter()
     result = retrieve_and_rank_packages(
         query="d2c e-commerce website and mobile app with razorpay upi",
